@@ -259,6 +259,9 @@
         <member name="M:DeadworksManaged.Game.ConCommands.citadel_bot_give_team_gold(System.String)">
             <summary>Give all bots on a particular team gold. Flags: cheat, gamedll.</summary>
         </member>
+        <member name="M:DeadworksManaged.Game.ConCommands.citadel_bot_give_unsecured_souls(System.String)">
+            <summary>&lt;amount&gt; Gives all bots unsecured souls. Flags: cheat, release, gamedll.</summary>
+        </member>
         <member name="M:DeadworksManaged.Game.ConCommands.citadel_bot_kick(System.String)">
             <summary>Kick bot &lt;name&gt;. Flags: defensive, developmentonly, gamedll.</summary>
         </member>
@@ -376,6 +379,9 @@
         <member name="M:DeadworksManaged.Game.ConCommands.citadel_give_player_gold(System.String)">
             <summary>&lt;player name&gt; &lt;gold&gt; Gives the specified player gold. Flags: cheat, client_can_execute, gamedll.</summary>
         </member>
+        <member name="M:DeadworksManaged.Game.ConCommands.citadel_give_unsecured_souls(System.String)">
+            <summary>&lt;amount&gt; Gives your hero unsecured souls. Flags: cheat, release, gamedll.</summary>
+        </member>
         <member name="M:DeadworksManaged.Game.ConCommands.citadel_guide_bot_say(System.String)">
             <summary>&lt;line&gt; makes the guide bot say the specified line. Flags: defensive, developmentonly, gamedll.</summary>
         </member>
@@ -465,6 +471,9 @@
         </member>
         <member name="M:DeadworksManaged.Game.ConCommands.citadel_spawn_nearby_neutrals(System.String)">
             <summary>Spawns any neutral camps within 800 units (~20m). Flags: cheat, release, gamedll.</summary>
+        </member>
+        <member name="M:DeadworksManaged.Game.ConCommands.citadel_spawn_parade_floats(System.String)">
+            <summary>Spawns one of each parade float type in a line starting at the given position. Usage: citadel_spawn_parade_floats &lt;x&gt; &lt;y&gt; &lt;z&gt;. Flags: cheat, release, gamedll.</summary>
         </member>
         <member name="M:DeadworksManaged.Game.ConCommands.citadel_spawn_pickup(System.String)">
             <summary>Spawns a pickup using a pickup subclass. Flags: defensive, developmentonly, gamedll.</summary>
@@ -3880,6 +3889,9 @@
         <member name="F:DeadworksManaged.Game.ConVars.citadel_always_transmit_abilities">
             <summary>Enable to always force transmit ability entities. Default <c>False</c>. Flags: developmentonly, gamedll.</summary>
         </member>
+        <member name="F:DeadworksManaged.Game.ConVars.citadel_archer_charged_shot_ricochet_aim_debug">
+            <summary>Seconds to draw the Charged Shot ricochet aim cone (yellow), natural reflection (white) and biased shot (green). 0 disables. Default <c>0</c>. Flags: cheat, replicated, gamedll, clientdll.</summary>
+        </member>
         <member name="F:DeadworksManaged.Game.ConVars.citadel_autobuy_refund_time">
             <summary>Time Allowed for a full refund when buy anywhere (Auto/Quick Buy) is enabled. Default <c>12</c>. Flags: developmentonly, replicated, gamedll, clientdll.</summary>
         </member>
@@ -4078,6 +4090,48 @@
         <member name="F:DeadworksManaged.Game.ConVars.citadel_bot_disconnect_takeover_enabled">
             <summary>Default <c>False</c>. Flags: defensive, developmentonly, replicated, gamedll, clientdll.</summary>
         </member>
+        <member name="F:DeadworksManaged.Game.ConVars.citadel_bot_drill">
+            <summary>Sandbox bot drill. 1: diving Danny, 2: flying Vindicta, 3: Abrams Shoulder Charge and melee, 4: Grey Talon Rain of Arrows and Charged Shot, 5: Paradox Kinetic Carbine and Paradoxical Swap, 6: Viscous Goo Ball, 7: Viscous Puddle Punch, 8: Bebop Grapple Arm, 9: Graves Borrowed Decree parry, 10: Baba Threadsap, 11: Billy combo, 12: Baba Granny Long Legs, 13: Lash Death Slam and Ground Strike, 14: Silver wolf form, 15: Holliday Bounce Pad and Powder Keg, 16: McGinnis Spectral Wall and Heavy Barrage. Default <c>0</c>. Flags: release, replicated, gamedll.</summary>
+        </member>
+        <member name="F:DeadworksManaged.Game.ConVars.citadel_bot_drill_air_jumps">
+            <summary>Air jumps the Lash bot drill target makes after Grapple to gain height. Default <c>2</c>. Flags: release, replicated, gamedll.</summary>
+        </member>
+        <member name="F:DeadworksManaged.Game.ConVars.citadel_bot_drill_attack_delay_max">
+            <summary>Longest wait in seconds between a bot drill target's attacks. Default <c>4</c>. Flags: release, replicated, gamedll.</summary>
+        </member>
+        <member name="F:DeadworksManaged.Game.ConVars.citadel_bot_drill_attack_delay_min">
+            <summary>Shortest wait in seconds between a bot drill target's attacks. Default <c>2</c>. Flags: release, replicated, gamedll.</summary>
+        </member>
+        <member name="F:DeadworksManaged.Game.ConVars.citadel_bot_drill_charged_shot_chance">
+            <summary>Chance per flight that the Grey Talon bot drill target fires a Charged Shot. Default <c>0.5</c>. Flags: release, replicated, gamedll.</summary>
+        </member>
+        <member name="F:DeadworksManaged.Game.ConVars.citadel_bot_drill_chase_distance">
+            <summary>Distance in meters from its start the bot drill target stops chasing the player at. Default <c>30</c>. Flags: release, replicated, gamedll.</summary>
+        </member>
+        <member name="F:DeadworksManaged.Game.ConVars.citadel_bot_drill_combo_swings">
+            <summary>Melee attacks the Abrams and Billy bot drill targets finish their combos with. Default <c>2</c>. Flags: release, replicated, gamedll.</summary>
+        </member>
+        <member name="F:DeadworksManaged.Game.ConVars.citadel_bot_drill_distance">
+            <summary>Distance in meters from the player the bot drill target starts at. Default <c>15</c>. Flags: release, replicated, gamedll.</summary>
+        </member>
+        <member name="F:DeadworksManaged.Game.ConVars.citadel_bot_drill_height">
+            <summary>Height in meters the bot drill target flies at. Default <c>8</c>. Flags: release, replicated, gamedll.</summary>
+        </member>
+        <member name="F:DeadworksManaged.Game.ConVars.citadel_bot_drill_parry_charge_percent">
+            <summary>Heavy melee charge percent at which the Graves bot drill target parries. Default <c>25</c>. Flags: release, replicated, gamedll.</summary>
+        </member>
+        <member name="F:DeadworksManaged.Game.ConVars.citadel_bot_drill_reset_delay">
+            <summary>Seconds after landing or finishing an attack before the bot drill target returns to its start. Default <c>2</c>. Flags: release, replicated, gamedll.</summary>
+        </member>
+        <member name="F:DeadworksManaged.Game.ConVars.citadel_bot_drill_retreat_distance">
+            <summary>Distance in meters from the player the McGinnis bot drill target dashes away at. Default <c>10</c>. Flags: release, replicated, gamedll.</summary>
+        </member>
+        <member name="F:DeadworksManaged.Game.ConVars.citadel_bot_drill_roam_distance">
+            <summary>Distance in meters from its start a roaming bot drill target moves around in. Default <c>4</c>. Flags: release, replicated, gamedll.</summary>
+        </member>
+        <member name="F:DeadworksManaged.Game.ConVars.citadel_bot_drill_wall_distance">
+            <summary>Distance in meters behind the player the McGinnis bot drill target deploys Spectral Wall at. Default <c>3</c>. Flags: release, replicated, gamedll.</summary>
+        </member>
         <member name="F:DeadworksManaged.Game.ConVars.citadel_bot_forward_back">
             <summary>Forces citadel bots to move back and forth. Default <c>False</c>. Flags: release, replicated, gamedll.</summary>
         </member>
@@ -4184,7 +4238,7 @@
             <summary>The radius in which teammates gain a portion of bounties. Default <c>2165.35</c>. Flags: cheat, replicated, gamedll, clientdll.</summary>
         </member>
         <member name="F:DeadworksManaged.Game.ConVars.citadel_bounty_aoe_radius_autoscore">
-            <summary>The radius in which a trooper death is automatically assigned to a nearby player. Default <c>1771.65</c>. Flags: cheat, replicated, gamedll, clientdll.</summary>
+            <summary>The radius in which a trooper death is automatically assigned to a nearby player. Default <c>1653.54</c>. Flags: cheat, replicated, gamedll, clientdll.</summary>
         </member>
         <member name="F:DeadworksManaged.Game.ConVars.citadel_bounty_aoe_radius_neutrals">
             <summary>The radius in which teammates gain a portion of Neutral. Default <c>800</c>. Flags: cheat, replicated, gamedll, clientdll.</summary>
@@ -4292,7 +4346,10 @@
             <summary>The amount of time needed to determine a fight is over (no one involved in a fight did anything to anyone else involved in the fight). Default <c>5</c>. Flags: defensive, developmentonly, replicated, gamedll, clientdll.</summary>
         </member>
         <member name="F:DeadworksManaged.Game.ConVars.citadel_comeback_redirect_fraction">
-            <summary>Fraction of the comeback souls earned by a player above the enemy team's average net worth that is redirected to the tick gold pool for the two lowest net worth teammates. Default <c>0.7</c>. Flags: defensive, developmentonly, gamedll.</summary>
+            <summary>Max fraction of the comeback souls earned by a player above their own team's average net worth that is redirected to the tick gold pool for the two lowest net worth teammates. Ramps from 0 at the team average. Default <c>0.8</c>. Flags: defensive, developmentonly, gamedll.</summary>
+        </member>
+        <member name="F:DeadworksManaged.Game.ConVars.citadel_comeback_redirect_max_ratio">
+            <summary>Player net worth / own team average net worth at which citadel_comeback_redirect_fraction is reached. Default <c>1.2</c>, range 1.01 to …. Flags: defensive, developmentonly, gamedll.</summary>
         </member>
         <member name="F:DeadworksManaged.Game.ConVars.citadel_control_point_capture_rate_scale">
             <summary>Default <c>1</c>. Flags: developmentonly, replicated, gamedll, clientdll.</summary>
@@ -4780,6 +4837,9 @@
         <member name="F:DeadworksManaged.Game.ConVars.citadel_hideout_npc_debug">
             <summary>Default <c>False</c>. Flags: developmentonly, gamedll.</summary>
         </member>
+        <member name="F:DeadworksManaged.Game.ConVars.citadel_hideout_owner_ranked_season_reward_override">
+            <summary>Default <c>0</c>. Flags: developmentonly, gamedll.</summary>
+        </member>
         <member name="F:DeadworksManaged.Game.ConVars.citadel_hideout_teleport_trigger_delay">
             <summary>Default <c>3</c>. Flags: defensive, developmentonly, replicated, gamedll, clientdll.</summary>
         </member>
@@ -4985,7 +5045,10 @@
             <summary>Default <c>250</c>. Flags: developmentonly, gamedll.</summary>
         </member>
         <member name="F:DeadworksManaged.Game.ConVars.citadel_melee_hit_delay_max_time">
-            <summary>Default <c>0.1</c>. Flags: defensive, developmentonly, gamedll.</summary>
+            <summary>Default <c>0.16</c>. Flags: defensive, developmentonly, gamedll.</summary>
+        </member>
+        <member name="F:DeadworksManaged.Game.ConVars.citadel_melee_lagcomp_debug">
+            <summary>Default <c>False</c>. Flags: defensive, developmentonly, gamedll.</summary>
         </member>
         <member name="F:DeadworksManaged.Game.ConVars.citadel_melee_shake_amplitude">
             <summary>Default <c>0.55</c>. Flags: defensive, developmentonly, gamedll.</summary>
@@ -5345,16 +5408,16 @@
             <summary>Default <c>0.3</c>. Flags: defensive, developmentonly, replicated, gamedll, clientdll.</summary>
         </member>
         <member name="F:DeadworksManaged.Game.ConVars.citadel_player_gold_comeback_multiplier">
-            <summary>Default <c>2.268</c>. Flags: defensive, developmentonly, replicated, gamedll, clientdll.</summary>
+            <summary>Default <c>0.92</c>. Flags: defensive, developmentonly, replicated, gamedll, clientdll.</summary>
         </member>
         <member name="F:DeadworksManaged.Game.ConVars.citadel_player_gold_comeback_npc_max_mutliplier_delta">
             <summary>Default <c>1.2</c>. Flags: defensive, developmentonly, replicated, gamedll, clientdll.</summary>
         </member>
         <member name="F:DeadworksManaged.Game.ConVars.citadel_player_gold_comeback_npc_max_mutliplier_value">
-            <summary>Default <c>1.3</c>. Flags: defensive, developmentonly, replicated, gamedll, clientdll.</summary>
+            <summary>Default <c>1.285</c>. Flags: defensive, developmentonly, replicated, gamedll, clientdll.</summary>
         </member>
         <member name="F:DeadworksManaged.Game.ConVars.citadel_player_gold_difficulty_multiplier">
-            <summary>Default <c>2.484</c>. Flags: defensive, developmentonly, replicated, gamedll, clientdll.</summary>
+            <summary>Default <c>1</c>. Flags: defensive, developmentonly, replicated, gamedll, clientdll.</summary>
         </member>
         <member name="F:DeadworksManaged.Game.ConVars.citadel_player_gold_killer_to_assist_ratio">
             <summary>Default <c>2.2</c>. Flags: defensive, developmentonly, gamedll.</summary>
@@ -5363,7 +5426,7 @@
             <summary>Gold per 'level' after maxing out rewards. Default <c>2000</c>. Flags: defensive, developmentonly, replicated, gamedll, clientdll.</summary>
         </member>
         <member name="F:DeadworksManaged.Game.ConVars.citadel_player_gold_reward_first_kill_bonus">
-            <summary>Default <c>125</c>. Flags: defensive, developmentonly, replicated, gamedll, clientdll.</summary>
+            <summary>Default <c>175</c>. Flags: defensive, developmentonly, replicated, gamedll, clientdll.</summary>
         </member>
         <member name="F:DeadworksManaged.Game.ConVars.citadel_player_gold_reward_max">
             <summary>Default <c>2200</c>. Flags: defensive, developmentonly, replicated, gamedll, clientdll.</summary>
@@ -5391,12 +5454,6 @@
         </member>
         <member name="F:DeadworksManaged.Game.ConVars.citadel_player_neutral_gold_drop_min_increase_per_minute">
             <summary>Default <c>5</c>. Flags: defensive, developmentonly, gamedll.</summary>
-        </member>
-        <member name="F:DeadworksManaged.Game.ConVars.citadel_player_neutral_gold_duration">
-            <summary>Default <c>180</c>. Flags: defensive, developmentonly, gamedll.</summary>
-        </member>
-        <member name="F:DeadworksManaged.Game.ConVars.citadel_player_neutral_gold_fallrate">
-            <summary>Default <c>300</c>. Flags: defensive, developmentonly, gamedll.</summary>
         </member>
         <member name="F:DeadworksManaged.Game.ConVars.citadel_player_override_spawn_time">
             <summary>Default <c>-1</c>. Flags: developmentonly, gamedll.</summary>
@@ -5570,7 +5627,7 @@
             <summary>Default <c>10</c>. Flags: developmentonly, replicated, gamedll, clientdll.</summary>
         </member>
         <member name="F:DeadworksManaged.Game.ConVars.citadel_popular_items_min_pick_pct_late_game">
-            <summary>Default <c>10</c>. Flags: developmentonly, replicated, gamedll, clientdll.</summary>
+            <summary>Default <c>7.5</c>. Flags: developmentonly, replicated, gamedll, clientdll.</summary>
         </member>
         <member name="F:DeadworksManaged.Game.ConVars.citadel_popular_items_min_pick_pct_mid_game">
             <summary>Default <c>10</c>. Flags: developmentonly, replicated, gamedll, clientdll.</summary>
@@ -5686,8 +5743,29 @@
         <member name="F:DeadworksManaged.Game.ConVars.citadel_sat_volume_sat_color">
             <summary>Default <c>[255,255,255,255]</c>. Flags: developmentonly, replicated, gamedll, clientdll.</summary>
         </member>
+        <member name="F:DeadworksManaged.Game.ConVars.citadel_seasonal_thanksgiving">
+            <summary>If enabled, the Thanksgiving parade floats spawn when the match starts. Default <c>True</c>. Flags: release, replicated, gamedll, clientdll.</summary>
+        </member>
+        <member name="F:DeadworksManaged.Game.ConVars.citadel_seasonal_thanksgiving_float_box_respawn_time">
+            <summary>Seconds after a parade float's box is broken before a new one appears on the float. Negative never respawns it. Default <c>180</c>. Flags: developmentonly, replicated, gamedll.</summary>
+        </member>
+        <member name="F:DeadworksManaged.Game.ConVars.citadel_seasonal_thanksgiving_float_first_box_match_time">
+            <summary>Seconds of match time before a parade float gets its first box. Until then it has none, and rides at its raised height. 0 gives it one as soon as it spawns. Default <c>180</c>. Flags: developmentonly, replicated, gamedll.</summary>
+        </member>
+        <member name="F:DeadworksManaged.Game.ConVars.citadel_seasonal_thanksgiving_float_initial_distance">
+            <summary>How far down the lane 4 zipline, in units along its path, from the first node inside the move range the first parade float spawns. The rest are spaced on from there. Default <c>0</c>. Flags: developmentonly, replicated, gamedll.</summary>
+        </member>
+        <member name="F:DeadworksManaged.Game.ConVars.citadel_seasonal_thanksgiving_float_move_range_max_y">
+            <summary>World Y of the +Y end of the parade floats' path. A float driving toward +Y that passes this teleports back to the -Y end. Default <c>5000</c>. Flags: developmentonly, replicated, gamedll.</summary>
+        </member>
+        <member name="F:DeadworksManaged.Game.ConVars.citadel_seasonal_thanksgiving_float_move_range_min_y">
+            <summary>World Y of the -Y end of the parade floats' path. No path limit unless this is below citadel_seasonal_thanksgiving_float_move_range_max_y. Default <c>-5000</c>. Flags: developmentonly, replicated, gamedll.</summary>
+        </member>
+        <member name="F:DeadworksManaged.Game.ConVars.citadel_seasonal_thanksgiving_float_spacing">
+            <summary>Default <c>1500</c>. Flags: developmentonly, replicated, gamedll.</summary>
+        </member>
         <member name="F:DeadworksManaged.Game.ConVars.citadel_secure_gold_behind_max_bonus">
-            <summary>Max extra secure rate (fraction of baseline) for a player behind the enemy team's average net worth. Default <c>0.5</c>. Flags: developmentonly, gamedll.</summary>
+            <summary>Max extra secure rate (fraction of baseline) for a player behind the enemy team's average net worth. Default <c>0.75</c>. Flags: developmentonly, gamedll.</summary>
         </member>
         <member name="F:DeadworksManaged.Game.ConVars.citadel_secure_gold_behind_max_delta">
             <summary>Net worth deficit vs the enemy team's average (fraction of that average) at which the secure rate bonus is maxed. Default <c>0.2</c>. Flags: developmentonly, gamedll.</summary>
@@ -5763,6 +5841,21 @@
         </member>
         <member name="F:DeadworksManaged.Game.ConVars.citadel_solo_bot_match">
             <summary>Default <c>False</c>. Flags: release, replicated, gamedll, clientdll.</summary>
+        </member>
+        <member name="F:DeadworksManaged.Game.ConVars.citadel_soul_bag_extra_spawn_min_value_multiplier">
+            <summary>Default <c>2</c>. Flags: defensive, developmentonly, gamedll.</summary>
+        </member>
+        <member name="F:DeadworksManaged.Game.ConVars.citadel_soul_bag_scale_max">
+            <summary>Default <c>8.5</c>. Flags: defensive, developmentonly, gamedll.</summary>
+        </member>
+        <member name="F:DeadworksManaged.Game.ConVars.citadel_soul_bag_scale_max_value">
+            <summary>Default <c>2000</c>. Flags: defensive, developmentonly, gamedll.</summary>
+        </member>
+        <member name="F:DeadworksManaged.Game.ConVars.citadel_soul_bag_scale_min">
+            <summary>Default <c>1</c>. Flags: defensive, developmentonly, gamedll.</summary>
+        </member>
+        <member name="F:DeadworksManaged.Game.ConVars.citadel_soul_bag_spawn_max">
+            <summary>Default <c>5</c>. Flags: defensive, developmentonly, gamedll.</summary>
         </member>
         <member name="F:DeadworksManaged.Game.ConVars.citadel_soul_rune_lane_experiment">
             <summary>Forces all players down the mid lane. Default <c>False</c>. Flags: developmentonly, replicated, gamedll, clientdll.</summary>
@@ -5969,7 +6062,7 @@
             <summary>Default <c>True</c>. Flags: cheat, replicated, gamedll, clientdll.</summary>
         </member>
         <member name="F:DeadworksManaged.Game.ConVars.citadel_trailingteam_bias_threshold_max">
-            <summary>Max Difference between teams to get full trailing bonuses for Koth/Urn. Default <c>0.15</c>. Flags: developmentonly, replicated, gamedll, clientdll.</summary>
+            <summary>Max Difference between teams to get full trailing bonuses for Urn. Default <c>0.15</c>. Flags: developmentonly, replicated, gamedll, clientdll.</summary>
         </member>
         <member name="F:DeadworksManaged.Game.ConVars.citadel_trailingteam_bias_threshold_min">
             <summary>Min Difference between teams to start getting trailing bonuses for Koth/Urn. Default <c>0</c>. Flags: developmentonly, replicated, gamedll, clientdll.</summary>
@@ -7958,7 +8051,7 @@
             <summary>Default <c>False</c>. Flags: defensive, developmentonly.</summary>
         </member>
         <member name="F:DeadworksManaged.Game.ConVars.lua_is_currently_executing">
-            <summary>Default <c>False</c>. Flags: dontrecord, flag_36, hidden, release.</summary>
+            <summary>Default <c>False</c>. Flags: dontrecord, hidden, release, vconsole_no_change_notify.</summary>
         </member>
         <member name="F:DeadworksManaged.Game.ConVars.lua_shipping_assert_on_error">
             <summary>Default <c>False</c>. Flags: defensive, developmentonly.</summary>
@@ -14260,6 +14353,9 @@
         <member name="F:DeadworksManaged.Game.EntityNames.citadel_breakable_prop_hideout">
             <summary><c>CCitadel_BreakableProp_Hideout</c>.</summary>
         </member>
+        <member name="F:DeadworksManaged.Game.EntityNames.citadel_breakable_prop_parade_float_box">
+            <summary><c>CCitadel_BreakableProp_ParadeFloatBox</c>.</summary>
+        </member>
         <member name="F:DeadworksManaged.Game.EntityNames.citadel_breakable_prop_punchable_troll">
             <summary><c>CCitadel_BreakableProp_PunchableTroll</c>.</summary>
         </member>
@@ -14347,6 +14443,9 @@
         <member name="F:DeadworksManaged.Game.EntityNames.citadel_hideout_interactable_trigger">
             <summary><c>CCitadelHideoutInteractableTrigger</c>.</summary>
         </member>
+        <member name="F:DeadworksManaged.Game.EntityNames.citadel_hideout_owner_ranked_season_reward_prop">
+            <summary><c>CCitadelHideoutOwnerRankedSeasonRewardProp</c>.</summary>
+        </member>
         <member name="F:DeadworksManaged.Game.EntityNames.citadel_hideout_prop_base">
             <summary><c>CCitadelHideoutPropBase</c>.</summary>
         </member>
@@ -14388,9 +14487,6 @@
         </member>
         <member name="F:DeadworksManaged.Game.EntityNames.citadel_item_powerup_spawner">
             <summary><c>CCitadel_PickupItemSpawner</c>.</summary>
-        </member>
-        <member name="F:DeadworksManaged.Game.EntityNames.citadel_item_punchable_gold">
-            <summary><c>CCitadelItemPunchableNeutralGold</c>.</summary>
         </member>
         <member name="F:DeadworksManaged.Game.EntityNames.citadel_koth_cashin">
             <summary><c>CCitadel_KothCashIn</c>.</summary>
@@ -14464,8 +14560,14 @@
         <member name="F:DeadworksManaged.Game.EntityNames.citadel_pickup_necro_death">
             <summary><c>CCitadel_Pickup_NecroDeath</c>.</summary>
         </member>
+        <member name="F:DeadworksManaged.Game.EntityNames.citadel_pickup_soulbag">
+            <summary><c>CCitadel_Pickup_SoulBag</c>.</summary>
+        </member>
         <member name="F:DeadworksManaged.Game.EntityNames.citadel_pickup_spawner">
             <summary><c>CCitadel_PickupSpawner</c>.</summary>
+        </member>
+        <member name="F:DeadworksManaged.Game.EntityNames.citadel_pickup_turkey">
+            <summary><c>CCitadel_Pickup_Turkey</c>.</summary>
         </member>
         <member name="F:DeadworksManaged.Game.EntityNames.citadel_player_controller">
             <summary><c>CCitadelPlayerController</c>.</summary>
@@ -14493,6 +14595,9 @@
         </member>
         <member name="F:DeadworksManaged.Game.EntityNames.citadel_ranked_badge_prop">
             <summary><c>CCitadelRankedBadgeProp</c>.</summary>
+        </member>
+        <member name="F:DeadworksManaged.Game.EntityNames.citadel_ranked_season_reward_prop">
+            <summary><c>CCitadelRankedSeasonRewardProp</c>.</summary>
         </member>
         <member name="F:DeadworksManaged.Game.EntityNames.citadel_ratking_standard">
             <summary><c>CCitadel_Ratking_Standard</c>.</summary>
@@ -15864,6 +15969,9 @@
         </member>
         <member name="F:DeadworksManaged.Game.EntityNames.prop_dynamic_override">
             <summary><c>CDynamicPropAlias_prop_dynamic_override</c>.</summary>
+        </member>
+        <member name="F:DeadworksManaged.Game.EntityNames.prop_parade_float">
+            <summary><c>CPropParadeFloat</c>.</summary>
         </member>
         <member name="F:DeadworksManaged.Game.EntityNames.prop_physics">
             <summary><c>CPhysicsProp</c>.</summary>
@@ -18745,6 +18853,12 @@
         <member name="T:DeadworksManaged.Game.Inputs.CPropDoorRotatingBreakable">
             <summary>Inputs of <c>CPropDoorRotatingBreakable</c>.</summary>
         </member>
+        <member name="T:DeadworksManaged.Game.Inputs.CPropParadeFloat">
+            <summary>Inputs of <c>CPropParadeFloat</c>.</summary>
+        </member>
+        <member name="F:DeadworksManaged.Game.Inputs.CPropParadeFloat.SpawnBox">
+            <summary>Spawn a new box on the attachment, replacing the current one.</summary>
+        </member>
         <member name="T:DeadworksManaged.Game.Inputs.CRagdollMagnet">
             <summary>Inputs of <c>CRagdollMagnet</c>.</summary>
         </member>
@@ -20554,6 +20668,15 @@
         <member name="P:DeadworksManaged.Game.Keys.CCitadelHideoutInterestPoint.max_distance">
             <summary><c>float32</c> key <c>max_distance</c>, read into <c>CCitadelHideoutInterestPoint.m_flMaxDistance</c>.</summary>
         </member>
+        <member name="T:DeadworksManaged.Game.Keys.CCitadelHideoutOwnerRankedSeasonRewardProp">
+            <summary>Spawn key values of entities with the <c>CCitadelHideoutOwnerRankedSeasonRewardProp</c> datamap.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Keys.CCitadelHideoutOwnerRankedSeasonRewardProp.rank_interval">
+            <summary><c>uint8</c> key <c>rank_interval</c>, read into <c>CCitadelHideoutOwnerRankedSeasonRewardProp.m_unRankInterval</c>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Keys.CCitadelHideoutOwnerRankedSeasonRewardProp.ranked_type">
+            <summary><c>int32</c> key <c>ranked_type</c>, read into <c>CCitadelHideoutOwnerRankedSeasonRewardProp.m_eRankedType</c>.</summary>
+        </member>
         <member name="T:DeadworksManaged.Game.Keys.CCitadelHideoutPropBase">
             <summary>Spawn key values of entities with the <c>CCitadelHideoutPropBase</c> datamap.</summary>
         </member>
@@ -20653,12 +20776,6 @@
         <member name="T:DeadworksManaged.Game.Keys.CCitadelItemPickupIdol">
             <summary>Spawn key values of entities with the <c>CCitadelItemPickupIdol</c> datamap.</summary>
         </member>
-        <member name="T:DeadworksManaged.Game.Keys.CCitadelItemPunchableNeutralGold">
-            <summary>Spawn key values of entities with the <c>CCitadelItemPunchableNeutralGold</c> datamap.</summary>
-        </member>
-        <member name="P:DeadworksManaged.Game.Keys.CCitadelItemPunchableNeutralGold.victim_player">
-            <summary><c>ehandle</c> key <c>victim_player</c>, read into <c>CCitadelItemPunchableNeutralGold.m_hVictimPlayer</c>.</summary>
-        </member>
         <member name="T:DeadworksManaged.Game.Keys.CCitadelMapDistrictTrigger">
             <summary>Spawn key values of entities with the <c>CCitadelMapDistrictTrigger</c> datamap.</summary>
         </member>
@@ -20709,6 +20826,21 @@
         </member>
         <member name="P:DeadworksManaged.Game.Keys.CCitadelRankedBadgeProp.packed_rank">
             <summary><c>uint8</c> key <c>packed_rank</c>, read into <c>CCitadelRankedBadgeProp.m_unPackedRank</c>.</summary>
+        </member>
+        <member name="T:DeadworksManaged.Game.Keys.CCitadelRankedSeasonRewardProp">
+            <summary>Spawn key values of entities with the <c>CCitadelRankedSeasonRewardProp</c> datamap.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Keys.CCitadelRankedSeasonRewardProp.account_id">
+            <summary><c>uint32</c> key <c>account_id</c>, read into <c>CCitadelRankedSeasonRewardProp.m_unAccountID</c>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Keys.CCitadelRankedSeasonRewardProp.packed_rank">
+            <summary><c>uint8</c> key <c>packed_rank</c>, read into <c>CCitadelRankedSeasonRewardProp.m_unPackedRank</c>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Keys.CCitadelRankedSeasonRewardProp.rank_interval">
+            <summary><c>uint8</c> key <c>rank_interval</c>, read into <c>CCitadelRankedSeasonRewardProp.m_unRankInterval</c>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Keys.CCitadelRankedSeasonRewardProp.ranked_type">
+            <summary><c>int32</c> key <c>ranked_type</c>, read into <c>CCitadelRankedSeasonRewardProp.m_eRankedType</c>.</summary>
         </member>
         <member name="T:DeadworksManaged.Game.Keys.CCitadelSoundEntityOBB">
             <summary>Spawn key values of entities with the <c>CCitadelSoundEntityOBB</c> datamap.</summary>
@@ -25909,6 +26041,12 @@
         <member name="T:DeadworksManaged.Game.Keys.CPropDoorRotatingBreakable">
             <summary>Spawn key values of entities with the <c>CPropDoorRotatingBreakable</c> datamap.</summary>
         </member>
+        <member name="T:DeadworksManaged.Game.Keys.CPropParadeFloat">
+            <summary>Spawn key values of entities with the <c>CPropParadeFloat</c> datamap.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Keys.CPropParadeFloat.box_subclass">
+            <summary><c>string</c> key <c>box_subclass</c>, read into <c>CPropParadeFloat.m_iszBoxSubclass</c>.</summary>
+        </member>
         <member name="T:DeadworksManaged.Game.Keys.CPulseGameBlackboard">
             <summary>Spawn key values of entities with the <c>CPulseGameBlackboard</c> datamap.</summary>
         </member>
@@ -27475,6 +27613,9 @@
         <member name="T:DeadworksManaged.Game.Outputs.CCitadelHideoutInteractableProp">
             <summary>Outputs of <c>CCitadelHideoutInteractableProp</c>.</summary>
         </member>
+        <member name="T:DeadworksManaged.Game.Outputs.CCitadelHideoutOwnerRankedSeasonRewardProp">
+            <summary>Outputs of <c>CCitadelHideoutOwnerRankedSeasonRewardProp</c>.</summary>
+        </member>
         <member name="T:DeadworksManaged.Game.Outputs.CCitadelHideoutTeleportTrigger">
             <summary>Outputs of <c>CCitadelHideoutTeleportTrigger</c>.</summary>
         </member>
@@ -28165,6 +28306,9 @@
         <member name="M:DeadworksManaged.Game.Spawn.citadel_breakable_prop_candy_cauldron_hideout(DeadworksManaged.Game.Keys.CCitadel_BreakableProp,System.Action{DeadworksManaged.Game.Schema.CCitadel_BreakableProp_Hideout})">
             <summary>Creates and spawns the <c>citadel_breakable_prop_candy_cauldron_hideout</c> entry of <c>scripts/misc.vdata</c>, which is a <c>citadel_breakable_prop_hideout</c>, as a <see cref="T:DeadworksManaged.Game.Schema.CCitadel_BreakableProp_Hideout"/>, or returns null if the game refuses. Not in the spawn survey. <see href="https://deadworks.net/db/entities/citadel_breakable_prop_hideout">Modding database</see>.</summary>
         </member>
+        <member name="M:DeadworksManaged.Game.Spawn.citadel_breakable_prop_parade_float_box(DeadworksManaged.Game.Keys.CCitadel_BreakableProp,System.Action{DeadworksManaged.Game.Schema.CCitadel_BreakableProp_ParadeFloatBox})">
+            <summary>Creates and spawns the <c>citadel_breakable_prop_parade_float_box</c> entry of <c>scripts/misc.vdata</c>, which is a <c>citadel_breakable_prop_parade_float_box</c>, as a <see cref="T:DeadworksManaged.Game.Schema.CCitadel_BreakableProp_ParadeFloatBox"/>, or returns null if the game refuses. Not in the spawn survey. <see href="https://deadworks.net/db/entities/citadel_breakable_prop_parade_float_box">Modding database</see>.</summary>
+        </member>
         <member name="M:DeadworksManaged.Game.Spawn.citadel_breakable_prop_pumpkin01(DeadworksManaged.Game.Keys.CCitadel_BreakableProp,System.Action{DeadworksManaged.Game.Schema.CCitadel_BreakableProp})">
             <summary>Creates and spawns the <c>citadel_breakable_prop_pumpkin01</c> entry of <c>scripts/misc.vdata</c>, which is a <c>citadel_breakable_prop</c>, as a <see cref="T:DeadworksManaged.Game.Schema.CCitadel_BreakableProp"/>, or returns null if the game refuses. Lived when spawned alone on dl_midtown in build 6759. <see href="https://deadworks.net/db/entities/citadel_breakable_prop">Modding database</see>.</summary>
         </member>
@@ -28288,6 +28432,9 @@
         <member name="M:DeadworksManaged.Game.Spawn.citadel_hideout_interactable_trigger(DeadworksManaged.Game.Keys.CCitadelHideoutInteractableTrigger,System.Action{DeadworksManaged.Game.Schema.CCitadelHideoutInteractableTrigger})">
             <summary>Creates and spawns a <c>citadel_hideout_interactable_trigger</c> as a <see cref="T:DeadworksManaged.Game.Schema.CCitadelHideoutInteractableTrigger"/>, or returns null if the game refuses. Lived when spawned alone on dl_midtown in build 6759. <see href="https://deadworks.net/db/entities/citadel_hideout_interactable_trigger">Modding database</see>.</summary>
         </member>
+        <member name="M:DeadworksManaged.Game.Spawn.citadel_hideout_owner_ranked_season_reward_prop(DeadworksManaged.Game.Keys.CCitadelHideoutOwnerRankedSeasonRewardProp,System.Action{DeadworksManaged.Game.Schema.CCitadelHideoutOwnerRankedSeasonRewardProp})">
+            <summary>Creates and spawns a <c>citadel_hideout_owner_ranked_season_reward_prop</c> as a <see cref="T:DeadworksManaged.Game.Schema.CCitadelHideoutOwnerRankedSeasonRewardProp"/>, or returns null if the game refuses. Not in the spawn survey. <see href="https://deadworks.net/db/entities/citadel_hideout_owner_ranked_season_reward_prop">Modding database</see>.</summary>
+        </member>
         <member name="M:DeadworksManaged.Game.Spawn.citadel_hideout_prop_slot(DeadworksManaged.Game.Keys.CCitadelHideoutPropSlot,System.Action{DeadworksManaged.Game.Schema.CCitadelHideoutPropSlot})">
             <summary>Creates and spawns a <c>citadel_hideout_prop_slot</c> as a <see cref="T:DeadworksManaged.Game.Schema.CCitadelHideoutPropSlot"/>, or returns null if the game refuses. Lived when spawned alone on dl_midtown in build 6759. <see href="https://deadworks.net/db/entities/citadel_hideout_prop_slot">Modding database</see>.</summary>
         </member>
@@ -28323,9 +28470,6 @@
         </member>
         <member name="M:DeadworksManaged.Game.Spawn.citadel_item_powerup_spawner_bounty_runes(DeadworksManaged.Game.Keys.CCitadel_PickupItemSpawner,System.Action{DeadworksManaged.Game.Schema.CCitadel_PickupItemSpawner})">
             <summary>Creates and spawns the <c>citadel_item_powerup_spawner_bounty_runes</c> entry of <c>scripts/misc.vdata</c>, which is a <c>citadel_item_powerup_spawner</c>, as a <see cref="T:DeadworksManaged.Game.Schema.CCitadel_PickupItemSpawner"/>, or returns null if the game refuses. Lived when spawned alone on dl_midtown in build 6759. <see href="https://deadworks.net/db/entities/citadel_item_powerup_spawner">Modding database</see>.</summary>
-        </member>
-        <member name="M:DeadworksManaged.Game.Spawn.citadel_item_punchable_gold(DeadworksManaged.Game.Keys.CCitadelItemPunchableNeutralGold,System.Action{DeadworksManaged.Game.Schema.CCitadelItemPunchableNeutralGold})">
-            <summary>Creates and spawns the <c>citadel_item_punchable_gold</c> entry of <c>scripts/misc.vdata</c>, which is a <c>citadel_item_punchable_gold</c>, as a <see cref="T:DeadworksManaged.Game.Schema.CCitadelItemPunchableNeutralGold"/>, or returns null if the game refuses. Lived when spawned alone on dl_midtown in build 6759. <see href="https://deadworks.net/db/entities/citadel_item_punchable_gold">Modding database</see>.</summary>
         </member>
         <member name="M:DeadworksManaged.Game.Spawn.citadel_koth_cashin(DeadworksManaged.Game.Keys.CCitadel_KothCashIn,System.Action{DeadworksManaged.Game.Schema.CCitadel_KothCashIn})">
             <summary>Creates and spawns the <c>citadel_koth_cashin</c> entry of <c>scripts/misc.vdata</c>, which is a <c>citadel_koth_cashin</c>, as a <see cref="T:DeadworksManaged.Game.Schema.CCitadel_KothCashIn"/>, or returns null if the game refuses. Lived when spawned alone on dl_midtown in build 6759. <see href="https://deadworks.net/db/entities/citadel_koth_cashin">Modding database</see>.</summary>
@@ -28384,6 +28528,9 @@
         <member name="M:DeadworksManaged.Game.Spawn.citadel_pickup_necro_death(DeadworksManaged.Game.Keys.CBaseAnimGraph,System.Action{DeadworksManaged.Game.Schema.CCitadel_Pickup_NecroDeath})">
             <summary>Creates and spawns a <c>citadel_pickup_necro_death</c> as a <see cref="T:DeadworksManaged.Game.Schema.CCitadel_Pickup_NecroDeath"/>, or returns null if the game refuses. Lived when spawned alone on dl_midtown in build 6759. <see href="https://deadworks.net/db/entities/citadel_pickup_necro_death">Modding database</see>.</summary>
         </member>
+        <member name="M:DeadworksManaged.Game.Spawn.citadel_pickup_soulbag(DeadworksManaged.Game.Keys.CBaseAnimGraph,System.Action{DeadworksManaged.Game.Schema.CCitadel_Pickup_SoulBag})">
+            <summary>Creates and spawns the <c>citadel_pickup_soulbag</c> entry of <c>scripts/misc.vdata</c>, which is a <c>citadel_pickup_soulbag</c>, as a <see cref="T:DeadworksManaged.Game.Schema.CCitadel_Pickup_SoulBag"/>, or returns null if the game refuses. Not in the spawn survey. <see href="https://deadworks.net/db/entities/citadel_pickup_soulbag">Modding database</see>.</summary>
+        </member>
         <member name="M:DeadworksManaged.Game.Spawn.citadel_pickup_spawner(DeadworksManaged.Game.Keys.CCitadel_PickupSpawner,System.Action{DeadworksManaged.Game.Schema.CCitadel_PickupSpawner})">
             <summary>Creates and spawns a <c>citadel_pickup_spawner</c> as a <see cref="T:DeadworksManaged.Game.Schema.CCitadel_PickupSpawner"/>, or returns null if the game refuses. Lived when spawned alone on dl_midtown in build 6759. <see href="https://deadworks.net/db/entities/citadel_pickup_spawner">Modding database</see>.</summary>
         </member>
@@ -28410,6 +28557,9 @@
         </member>
         <member name="M:DeadworksManaged.Game.Spawn.citadel_ranked_badge_prop(DeadworksManaged.Game.Keys.CCitadelRankedBadgeProp,System.Action{DeadworksManaged.Game.Schema.CCitadelRankedBadgeProp})">
             <summary>Creates and spawns a <c>citadel_ranked_badge_prop</c> as a <see cref="T:DeadworksManaged.Game.Schema.CCitadelRankedBadgeProp"/>, or returns null if the game refuses. Lived when spawned alone on dl_midtown in build 6759. <see href="https://deadworks.net/db/entities/citadel_ranked_badge_prop">Modding database</see>.</summary>
+        </member>
+        <member name="M:DeadworksManaged.Game.Spawn.citadel_ranked_season_reward_prop(DeadworksManaged.Game.Keys.CCitadelRankedSeasonRewardProp,System.Action{DeadworksManaged.Game.Schema.CCitadelRankedSeasonRewardProp})">
+            <summary>Creates and spawns a <c>citadel_ranked_season_reward_prop</c> as a <see cref="T:DeadworksManaged.Game.Schema.CCitadelRankedSeasonRewardProp"/>, or returns null if the game refuses. Not in the spawn survey. <see href="https://deadworks.net/db/entities/citadel_ranked_season_reward_prop">Modding database</see>.</summary>
         </member>
         <member name="M:DeadworksManaged.Game.Spawn.citadel_ratking_standard(DeadworksManaged.Game.Keys.CBaseAnimGraph,System.Action{DeadworksManaged.Game.Schema.CCitadel_Ratking_Standard})">
             <summary>Creates and spawns a <c>citadel_ratking_standard</c> as a <see cref="T:DeadworksManaged.Game.Schema.CCitadel_Ratking_Standard"/>, or returns null if the game refuses. Lived when spawned alone on dl_midtown in build 6759. <see href="https://deadworks.net/db/entities/citadel_ratking_standard">Modding database</see>.</summary>
@@ -29830,6 +29980,27 @@
         <member name="M:DeadworksManaged.Game.Spawn.prop_dynamic_override(DeadworksManaged.Game.Keys.CDynamicProp,System.Action{DeadworksManaged.Game.Schema.CDynamicPropAlias_prop_dynamic_override})">
             <summary>Creates and spawns a <c>prop_dynamic_override</c> as a <see cref="T:DeadworksManaged.Game.Schema.CDynamicPropAlias_prop_dynamic_override"/>, or returns null if the game refuses. Lived when spawned alone on dl_midtown in build 6759. <see href="https://deadworks.net/db/entities/prop_dynamic_override">Modding database</see>.</summary>
         </member>
+        <member name="M:DeadworksManaged.Game.Spawn.prop_parade_float_base(DeadworksManaged.Game.Keys.CPropParadeFloat,System.Action{DeadworksManaged.Game.Schema.CPropParadeFloat})">
+            <summary>Creates and spawns the <c>prop_parade_float_base</c> entry of <c>scripts/misc.vdata</c>, which is a <c>prop_parade_float</c>, as a <see cref="T:DeadworksManaged.Game.Schema.CPropParadeFloat"/>, or returns null if the game refuses. Not in the spawn survey. <see href="https://deadworks.net/db/entities/prop_parade_float">Modding database</see>.</summary>
+        </member>
+        <member name="M:DeadworksManaged.Game.Spawn.prop_parade_float_manticat(DeadworksManaged.Game.Keys.CPropParadeFloat,System.Action{DeadworksManaged.Game.Schema.CPropParadeFloat})">
+            <summary>Creates and spawns the <c>prop_parade_float_manticat</c> entry of <c>scripts/misc.vdata</c>, which is a <c>prop_parade_float</c>, as a <see cref="T:DeadworksManaged.Game.Schema.CPropParadeFloat"/>, or returns null if the game refuses. Not in the spawn survey. <see href="https://deadworks.net/db/entities/prop_parade_float">Modding database</see>.</summary>
+        </member>
+        <member name="M:DeadworksManaged.Game.Spawn.prop_parade_float_owl(DeadworksManaged.Game.Keys.CPropParadeFloat,System.Action{DeadworksManaged.Game.Schema.CPropParadeFloat})">
+            <summary>Creates and spawns the <c>prop_parade_float_owl</c> entry of <c>scripts/misc.vdata</c>, which is a <c>prop_parade_float</c>, as a <see cref="T:DeadworksManaged.Game.Schema.CPropParadeFloat"/>, or returns null if the game refuses. Not in the spawn survey. <see href="https://deadworks.net/db/entities/prop_parade_float">Modding database</see>.</summary>
+        </member>
+        <member name="M:DeadworksManaged.Game.Spawn.prop_parade_float_pizza(DeadworksManaged.Game.Keys.CPropParadeFloat,System.Action{DeadworksManaged.Game.Schema.CPropParadeFloat})">
+            <summary>Creates and spawns the <c>prop_parade_float_pizza</c> entry of <c>scripts/misc.vdata</c>, which is a <c>prop_parade_float</c>, as a <see cref="T:DeadworksManaged.Game.Schema.CPropParadeFloat"/>, or returns null if the game refuses. Not in the spawn survey. <see href="https://deadworks.net/db/entities/prop_parade_float">Modding database</see>.</summary>
+        </member>
+        <member name="M:DeadworksManaged.Game.Spawn.prop_parade_float_porky(DeadworksManaged.Game.Keys.CPropParadeFloat,System.Action{DeadworksManaged.Game.Schema.CPropParadeFloat})">
+            <summary>Creates and spawns the <c>prop_parade_float_porky</c> entry of <c>scripts/misc.vdata</c>, which is a <c>prop_parade_float</c>, as a <see cref="T:DeadworksManaged.Game.Schema.CPropParadeFloat"/>, or returns null if the game refuses. Not in the spawn survey. <see href="https://deadworks.net/db/entities/prop_parade_float">Modding database</see>.</summary>
+        </member>
+        <member name="M:DeadworksManaged.Game.Spawn.prop_parade_float_raccoon(DeadworksManaged.Game.Keys.CPropParadeFloat,System.Action{DeadworksManaged.Game.Schema.CPropParadeFloat})">
+            <summary>Creates and spawns the <c>prop_parade_float_raccoon</c> entry of <c>scripts/misc.vdata</c>, which is a <c>prop_parade_float</c>, as a <see cref="T:DeadworksManaged.Game.Schema.CPropParadeFloat"/>, or returns null if the game refuses. Not in the spawn survey. <see href="https://deadworks.net/db/entities/prop_parade_float">Modding database</see>.</summary>
+        </member>
+        <member name="M:DeadworksManaged.Game.Spawn.prop_parade_float_undead(DeadworksManaged.Game.Keys.CPropParadeFloat,System.Action{DeadworksManaged.Game.Schema.CPropParadeFloat})">
+            <summary>Creates and spawns the <c>prop_parade_float_undead</c> entry of <c>scripts/misc.vdata</c>, which is a <c>prop_parade_float</c>, as a <see cref="T:DeadworksManaged.Game.Schema.CPropParadeFloat"/>, or returns null if the game refuses. Not in the spawn survey. <see href="https://deadworks.net/db/entities/prop_parade_float">Modding database</see>.</summary>
+        </member>
         <member name="M:DeadworksManaged.Game.Spawn.prop_physics(DeadworksManaged.Game.Keys.CPhysicsProp,System.Action{DeadworksManaged.Game.Schema.CPhysicsProp})">
             <summary>Creates and spawns a <c>prop_physics</c> as a <see cref="T:DeadworksManaged.Game.Schema.CPhysicsProp"/>, or returns null if the game refuses. Spawned alone with no key values on dl_midtown in build 6759, it removed itself at once: it may need key values or another entity. <see href="https://deadworks.net/db/entities/prop_physics">Modding database</see>.</summary>
         </member>
@@ -30208,6 +30379,9 @@
         <member name="M:DeadworksManaged.Game.Spawn.trooper_zipline_container(DeadworksManaged.Game.Keys.CNPC_Trooper,System.Action{DeadworksManaged.Game.Schema.CNPC_Trooper})">
             <summary>Creates and spawns the <c>trooper_zipline_container</c> entry of <c>scripts/npc_units.vdata</c>, which is a <c>npc_trooper</c>, as a <see cref="T:DeadworksManaged.Game.Schema.CNPC_Trooper"/>, or returns null if the game refuses. Lived when spawned alone on dl_midtown in build 6759. <see href="https://deadworks.net/db/entities/npc_trooper">Modding database</see>.</summary>
         </member>
+        <member name="M:DeadworksManaged.Game.Spawn.turkey_pickup(DeadworksManaged.Game.Keys.CBaseAnimGraph,System.Action{DeadworksManaged.Game.Schema.CCitadel_Pickup_Turkey})">
+            <summary>Creates and spawns the <c>turkey_pickup</c> entry of <c>scripts/misc.vdata</c>, which is a <c>citadel_pickup_turkey</c>, as a <see cref="T:DeadworksManaged.Game.Schema.CCitadel_Pickup_Turkey"/>, or returns null if the game refuses. Not in the spawn survey. <see href="https://deadworks.net/db/entities/citadel_pickup_turkey">Modding database</see>.</summary>
+        </member>
         <member name="M:DeadworksManaged.Game.Spawn.vandal_pillar_projectile(DeadworksManaged.Game.Keys.CBaseModelEntity,System.Action{DeadworksManaged.Game.Schema.CCitadel_Projectile_Pillar})">
             <summary>Creates and spawns a <c>vandal_pillar_projectile</c> as a <see cref="T:DeadworksManaged.Game.Schema.CCitadel_Projectile_Pillar"/>, or returns null if the game refuses. Lived when spawned alone on dl_midtown in build 6759. <see href="https://deadworks.net/db/entities/vandal_pillar_projectile">Modding database</see>.</summary>
         </member>
@@ -30373,6 +30547,9 @@
         <member name="F:DeadworksManaged.Game.SubclassNames.citadel_breakable_prop_drop_powerups">
             <summary>A <c>citadel_breakable_prop</c>, from <c>scripts/misc.vdata</c>.</summary>
         </member>
+        <member name="F:DeadworksManaged.Game.SubclassNames.citadel_breakable_prop_parade_float_box">
+            <summary>A <c>citadel_breakable_prop_parade_float_box</c>, from <c>scripts/misc.vdata</c>.</summary>
+        </member>
         <member name="F:DeadworksManaged.Game.SubclassNames.citadel_breakable_prop_pumpkin01">
             <summary>A <c>citadel_breakable_prop</c>, from <c>scripts/misc.vdata</c>.</summary>
         </member>
@@ -30457,9 +30634,6 @@
         <member name="F:DeadworksManaged.Game.SubclassNames.citadel_item_powerup_spawner_bounty_runes">
             <summary>A <c>citadel_item_powerup_spawner</c>, from <c>scripts/misc.vdata</c>.</summary>
         </member>
-        <member name="F:DeadworksManaged.Game.SubclassNames.citadel_item_punchable_gold">
-            <summary>A <c>citadel_item_punchable_gold</c>, from <c>scripts/misc.vdata</c>.</summary>
-        </member>
         <member name="F:DeadworksManaged.Game.SubclassNames.citadel_koth_cashin">
             <summary>A <c>citadel_koth_cashin</c>, from <c>scripts/misc.vdata</c>.</summary>
         </member>
@@ -30474,6 +30648,9 @@
         </member>
         <member name="F:DeadworksManaged.Game.SubclassNames.citadel_pickup_health_float_in_world">
             <summary>A <c>citadel_pickup_health</c>, from <c>scripts/misc.vdata</c>.</summary>
+        </member>
+        <member name="F:DeadworksManaged.Game.SubclassNames.citadel_pickup_soulbag">
+            <summary>A <c>citadel_pickup_soulbag</c>, from <c>scripts/misc.vdata</c>.</summary>
         </member>
         <member name="F:DeadworksManaged.Game.SubclassNames.citadel_punchable_powerup_base">
             <summary>A <c>citadel_pickup_modifier</c>, from <c>scripts/misc.vdata</c>.</summary>
@@ -30814,6 +30991,27 @@
         <member name="F:DeadworksManaged.Game.SubclassNames.projectile_touch_volume">
             <summary>A <c>projectile_touch_volume</c>, from <c>scripts/npc_units.vdata</c>.</summary>
         </member>
+        <member name="F:DeadworksManaged.Game.SubclassNames.prop_parade_float_base">
+            <summary>A <c>prop_parade_float</c>, from <c>scripts/misc.vdata</c>.</summary>
+        </member>
+        <member name="F:DeadworksManaged.Game.SubclassNames.prop_parade_float_manticat">
+            <summary>A <c>prop_parade_float</c>, from <c>scripts/misc.vdata</c>.</summary>
+        </member>
+        <member name="F:DeadworksManaged.Game.SubclassNames.prop_parade_float_owl">
+            <summary>A <c>prop_parade_float</c>, from <c>scripts/misc.vdata</c>.</summary>
+        </member>
+        <member name="F:DeadworksManaged.Game.SubclassNames.prop_parade_float_pizza">
+            <summary>A <c>prop_parade_float</c>, from <c>scripts/misc.vdata</c>.</summary>
+        </member>
+        <member name="F:DeadworksManaged.Game.SubclassNames.prop_parade_float_porky">
+            <summary>A <c>prop_parade_float</c>, from <c>scripts/misc.vdata</c>.</summary>
+        </member>
+        <member name="F:DeadworksManaged.Game.SubclassNames.prop_parade_float_raccoon">
+            <summary>A <c>prop_parade_float</c>, from <c>scripts/misc.vdata</c>.</summary>
+        </member>
+        <member name="F:DeadworksManaged.Game.SubclassNames.prop_parade_float_undead">
+            <summary>A <c>prop_parade_float</c>, from <c>scripts/misc.vdata</c>.</summary>
+        </member>
         <member name="F:DeadworksManaged.Game.SubclassNames.range_permanent_pickup">
             <summary>A <c>citadel_pickup_modifier</c>, from <c>scripts/misc.vdata</c>.</summary>
         </member>
@@ -30870,6 +31068,9 @@
         </member>
         <member name="F:DeadworksManaged.Game.SubclassNames.trooper_zipline_container">
             <summary>A <c>npc_trooper</c>, from <c>scripts/npc_units.vdata</c>.</summary>
+        </member>
+        <member name="F:DeadworksManaged.Game.SubclassNames.turkey_pickup">
+            <summary>A <c>citadel_pickup_turkey</c>, from <c>scripts/misc.vdata</c>.</summary>
         </member>
         <member name="F:DeadworksManaged.Game.SubclassNames.wp_permanent_pickup">
             <summary>A <c>citadel_pickup_modifier</c>, from <c>scripts/misc.vdata</c>.</summary>
@@ -34292,7 +34493,7 @@
             <summary>On <c>ability_chessmaster_queen</c>, <c>ability_chessmaster_throwbishop</c>.</summary>
         </member>
         <member name="F:DeadworksManaged.Game.AbilityProperties.Damage">
-            <summary>On 156 abilities and items.</summary>
+            <summary>On 157 abilities and items.</summary>
         </member>
         <member name="F:DeadworksManaged.Game.AbilityProperties.DamageAmpBuildDuration">
             <summary>On <c>ability_artist_rollingprojectile</c>, <c>ability_nano_catform</c>.</summary>
@@ -34490,7 +34691,7 @@
             <summary>On 5 abilities and items.</summary>
         </member>
         <member name="F:DeadworksManaged.Game.AbilityProperties.DashRange">
-            <summary>On 4 abilities and items.</summary>
+            <summary>On <c>ability_fencer_lunge</c>, <c>ability_fencer_ultimate</c>, <c>citadel_ability_shiv_dash</c>.</summary>
         </member>
         <member name="F:DeadworksManaged.Game.AbilityProperties.DashSlowPercent">
             <summary>On <c>ability_chessmaster_throwbishop</c>, <c>ability_ratking_standard_bearer</c>.</summary>
@@ -36572,10 +36773,10 @@
             <summary>On 8 abilities and items.</summary>
         </member>
         <member name="F:DeadworksManaged.Game.AbilityProperties.MeleeResistReduction">
-            <summary>On <c>ability_fencer_riposte</c>, <c>ability_nano_clustergrenade</c>.</summary>
+            <summary>On <c>ability_nano_clustergrenade</c>.</summary>
         </member>
         <member name="F:DeadworksManaged.Game.AbilityProperties.MeleeResistReductionDuration">
-            <summary>On <c>ability_fencer_riposte</c>, <c>ability_nano_clustergrenade</c>.</summary>
+            <summary>On <c>ability_nano_clustergrenade</c>.</summary>
         </member>
         <member name="F:DeadworksManaged.Game.AbilityProperties.MeleeSpiritDamage">
             <summary>On <c>ability_baba_bench_run</c>.</summary>
@@ -38462,7 +38663,7 @@
             <summary>On <c>upgrade_mystical_piano</c>, <c>upgrade_target_stun</c>.</summary>
         </member>
         <member name="F:DeadworksManaged.Game.AbilityProperties.StunDuration">
-            <summary>On 38 abilities and items.</summary>
+            <summary>On 37 abilities and items.</summary>
         </member>
         <member name="F:DeadworksManaged.Game.AbilityProperties.StunDurationSelf">
             <summary>On <c>ability_deadpack_ultimate</c>.</summary>
@@ -40807,6 +41008,9 @@
         <member name="F:DeadworksManaged.Game.ModifierNames.ability_deadpack_ultimate__goingup">
             <summary>Class <c>modifier_base</c>.</summary>
         </member>
+        <member name="F:DeadworksManaged.Game.ModifierNames.ability_deadpack_ultimate__modifier_deadpack_ultimate_low_health_glow">
+            <summary>Class <c>modifier_low_health_glow</c>.</summary>
+        </member>
         <member name="F:DeadworksManaged.Game.ModifierNames.ability_deadpack_zip_line__modifier_knocked_off_zipline_slow">
             <summary>Class <c>modifier_diminishing_slow</c>.</summary>
         </member>
@@ -41008,11 +41212,8 @@
         <member name="F:DeadworksManaged.Game.ModifierNames.ability_fencer_lunge__uirecast">
             <summary>Class <c>modifier_base</c>.</summary>
         </member>
-        <member name="F:DeadworksManaged.Game.ModifierNames.ability_fencer_riposte__modifier_fencer_riposte_attack_debuff">
-            <summary>Class <c>modifier_base</c>.</summary>
-        </member>
-        <member name="F:DeadworksManaged.Game.ModifierNames.ability_fencer_riposte__modifier_fencer_riposte_immobilize">
-            <summary>Class <c>modifier_citadel_root</c>.</summary>
+        <member name="F:DeadworksManaged.Game.ModifierNames.ability_fencer_riposte__modifier_fencer_riposte_pommel_debuff">
+            <summary>Class <c>modifier_slow_base</c>.</summary>
         </member>
         <member name="F:DeadworksManaged.Game.ModifierNames.ability_fencer_riposte__modifier_fencer_riposte_target_lifesteal">
             <summary>Class <c>modifier_fencer_riposte_target_lifesteal</c>.</summary>
@@ -41046,6 +41247,9 @@
         </member>
         <member name="F:DeadworksManaged.Game.ModifierNames.ability_fencer_ultimate__modifier_fencer_ultimate_caster_arrival">
             <summary>Class <c>modifier_base</c>.</summary>
+        </member>
+        <member name="F:DeadworksManaged.Game.ModifierNames.ability_fencer_ultimate__modifier_fencer_ultimate_low_health_glow">
+            <summary>Class <c>modifier_low_health_glow</c>.</summary>
         </member>
         <member name="F:DeadworksManaged.Game.ModifierNames.ability_fire_bomb__buff">
             <summary>Class <c>modifier_firebomb_buff</c>.</summary>
@@ -43330,15 +43534,6 @@
         <member name="F:DeadworksManaged.Game.ModifierNames.modifier_delayed_apply">
             <summary>Class <c>modifier_delayed_apply</c>.</summary>
         </member>
-        <member name="F:DeadworksManaged.Game.ModifierNames.modifier_early_gold_pickup_aura">
-            <summary>Class <c>modifier_item_pickup_aura</c>.</summary>
-        </member>
-        <member name="F:DeadworksManaged.Game.ModifierNames.modifier_early_gold_pickup_aura__aura_target">
-            <summary>Class <c>modifier_item_pickup_aura_target</c>.</summary>
-        </member>
-        <member name="F:DeadworksManaged.Game.ModifierNames.modifier_early_gold_pickup_aura__timer">
-            <summary>Class <c>modifier_item_pickup_timer</c>.</summary>
-        </member>
         <member name="F:DeadworksManaged.Game.ModifierNames.modifier_escalating_exposure_tech_armor_debuff">
             <summary>Class <c>modifier_base</c>.</summary>
         </member>
@@ -43404,15 +43599,6 @@
         </member>
         <member name="F:DeadworksManaged.Game.ModifierNames.modifier_neutral_attack_explode_on_death_strong__explode_debuff">
             <summary>Class <c>modifier_base</c>.</summary>
-        </member>
-        <member name="F:DeadworksManaged.Game.ModifierNames.modifier_neutral_gold_pickup_aura">
-            <summary>Class <c>modifier_item_pickup_aura</c>.</summary>
-        </member>
-        <member name="F:DeadworksManaged.Game.ModifierNames.modifier_neutral_gold_pickup_aura__aura_target">
-            <summary>Class <c>modifier_item_pickup_aura_target</c>.</summary>
-        </member>
-        <member name="F:DeadworksManaged.Game.ModifierNames.modifier_neutral_gold_pickup_aura__timer">
-            <summary>Class <c>modifier_item_pickup_timer</c>.</summary>
         </member>
         <member name="F:DeadworksManaged.Game.ModifierNames.modifier_no_teleport">
             <summary>Class <c>modifier_base</c>.</summary>
@@ -46652,6 +46838,12 @@
         <member name="P:DeadworksManaged.Game.Schema.CAbilityChargedShotVData.m_ShootParticle">
             <summary><c>CResourceNameTyped&lt;CWeakHandle&lt;InfoForResourceTypeIParticleSystemDefinition&gt;&gt;</c>.</summary>
         </member>
+        <member name="P:DeadworksManaged.Game.Schema.CAbilityChargedShotVData.m_flWallRicochetAimMagnetismConeLength">
+            <summary><c>float32</c>. Distance limit on the magnetism cone. 4000 units is roughly one second of projectile flight time.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CAbilityChargedShotVData.m_flWallRicochetAimMagnetismHalfAngleCone">
+            <summary><c>float32</c>. Pick a player target within this cone, from the ricochet point, along the natural reflection angle. Bias (but do not snap) the ricochet angle based on how close it already is to a direct shot.</summary>
+        </member>
         <member name="P:DeadworksManaged.Game.Schema.CAbilityChargedShotVData.m_flWallRicochetMaxNormalZ">
             <summary><c>float32</c>. Wall ricochet only happens off surfaces whose normal Z is at or below this (0 = vertical wall, 1 = flat floor).</summary>
         </member>
@@ -46945,6 +47137,21 @@
         </member>
         <member name="P:DeadworksManaged.Game.Schema.CAbilityGooGrenadeVData.m_GrenadeHitSound">
             <summary><c>CSoundEventName</c>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CAbilityGooGrenadeVData.m_bDebug">
+            <summary><c>bool</c>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CAbilityGooGrenadeVData.m_flClimbHeight">
+            <summary><c>float32</c>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CAbilityGooGrenadeVData.m_flEdgeBounceMaxNormalDot">
+            <summary><c>float32</c>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CAbilityGooGrenadeVData.m_flLedgeExtraDropHeight">
+            <summary><c>float32</c>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CAbilityGooGrenadeVData.m_flLedgeForwardClearance">
+            <summary><c>float32</c>.</summary>
         </member>
         <member name="P:DeadworksManaged.Game.Schema.CAbilityGooGrenadeVData.m_flMaxRestitution">
             <summary><c>float32</c>.</summary>
@@ -47360,6 +47567,12 @@
         <member name="P:DeadworksManaged.Game.Schema.CAbilityJumpVData.m_flDashJumpVerticalSpeed">
             <summary><c>float32</c>.</summary>
         </member>
+        <member name="P:DeadworksManaged.Game.Schema.CAbilityJumpVData.m_flFailedAirJumpGroundJumpAirDrag">
+            <summary><c>float32</c>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CAbilityJumpVData.m_flFailedAirJumpPenaltyGroundTime">
+            <summary><c>float32</c>.</summary>
+        </member>
         <member name="P:DeadworksManaged.Game.Schema.CAbilityJumpVData.m_flLateJumpGraceWindow">
             <summary><c>float32</c>.</summary>
         </member>
@@ -47413,6 +47626,9 @@
         </member>
         <member name="P:DeadworksManaged.Game.Schema.CAbilityJumpVData.m_flZiplineRefundWindow">
             <summary><c>float32</c>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CAbilityJumpVData.m_nFailedAirJumpPenaltyJumpsToMaxAirDrag">
+            <summary><c>int32</c>.</summary>
         </member>
         <member name="P:DeadworksManaged.Game.Schema.CAbilityJumpVData.m_strDashJumpSound">
             <summary><c>CSoundEventName</c>.</summary>
@@ -48998,6 +49214,9 @@
         <member name="T:DeadworksManaged.Game.Schema.CAbility_Fencer_Lunge">
             <summary>Schema class <c>CAbility_Fencer_Lunge</c>. <see href="https://deadworks.net/db/schema/server/CAbility_Fencer_Lunge">Modding database</see>.</summary>
         </member>
+        <member name="P:DeadworksManaged.Game.Schema.CAbility_Fencer_Lunge.m_FirstCastTime">
+            <summary><c>GameTime_t</c>.</summary>
+        </member>
         <member name="P:DeadworksManaged.Game.Schema.CAbility_Fencer_Lunge.m_RecastEndTime">
             <summary><c>GameTime_t</c>. Networked: a write is sent to clients.</summary>
         </member>
@@ -49208,6 +49427,9 @@
         <member name="P:DeadworksManaged.Game.Schema.CAbility_Fencer_Ultimate_VData.m_DirPreviewEffect">
             <summary><c>CResourceNameTyped&lt;CWeakHandle&lt;InfoForResourceTypeIParticleSystemDefinition&gt;&gt;</c>.</summary>
         </member>
+        <member name="P:DeadworksManaged.Game.Schema.CAbility_Fencer_Ultimate_VData.m_LowHealthGlowModifier">
+            <summary><c>CEmbeddedSubclass&lt;CCitadelModifier&gt;</c>.</summary>
+        </member>
         <member name="P:DeadworksManaged.Game.Schema.CAbility_Fencer_Ultimate_VData.m_TargetModifier">
             <summary><c>CEmbeddedSubclass&lt;CCitadelModifier&gt;</c>.</summary>
         </member>
@@ -49285,6 +49507,9 @@
         </member>
         <member name="T:DeadworksManaged.Game.Schema.CAbility_Mirage_Tornado">
             <summary>Schema class <c>CAbility_Mirage_Tornado</c>. <see href="https://deadworks.net/db/schema/server/CAbility_Mirage_Tornado">Modding database</see>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CAbility_Mirage_Tornado.m_FirstCastTime">
+            <summary><c>GameTime_t</c>.</summary>
         </member>
         <member name="P:DeadworksManaged.Game.Schema.CAbility_Mirage_Tornado.m_RecastWindowEnd">
             <summary><c>GameTime_t</c>.</summary>
@@ -53819,6 +54044,9 @@
         <member name="P:DeadworksManaged.Game.Schema.CBaseLockonAbilityVData.m_TargetModifier">
             <summary><c>CEmbeddedSubclass&lt;CBaseModifier&gt;</c>.</summary>
         </member>
+        <member name="P:DeadworksManaged.Game.Schema.CBaseLockonAbilityVData.m_bShowLostLOSOnHUD">
+            <summary><c>bool</c>.</summary>
+        </member>
         <member name="P:DeadworksManaged.Game.Schema.CBaseLockonAbilityVData.m_strApplyLockonStack">
             <summary><c>CSoundEventName</c>.</summary>
         </member>
@@ -56729,6 +56957,15 @@
         <member name="P:DeadworksManaged.Game.Schema.CCitadelGameRules.m_nKothSpawnWarnings">
             <summary><c>int32</c>.</summary>
         </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadelGameRules.m_nKothTrailingBonusGold">
+            <summary><c>int32</c>. Networked: a write is sent to clients.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadelGameRules.m_nKothTrailingBonusResist">
+            <summary><c>int32</c>. Networked: a write is sent to clients.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadelGameRules.m_nKothTrailingTeam">
+            <summary><c>int32</c>. Networked: a write is sent to clients.</summary>
+        </member>
         <member name="P:DeadworksManaged.Game.Schema.CCitadelGameRules.m_nLastPreGameCount">
             <summary><c>int32</c>.</summary>
         </member>
@@ -56765,8 +57002,14 @@
         <member name="P:DeadworksManaged.Game.Schema.CCitadelGameRules.m_tAbandonTriggerEarlyTime">
             <summary><c>GameTime_t</c>. Networked: a write is sent to clients.</summary>
         </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadelGameRules.m_tAmberRejuvExpireTime">
+            <summary><c>GameTime_t</c>. Networked: a write is sent to clients.</summary>
+        </member>
         <member name="P:DeadworksManaged.Game.Schema.CCitadelGameRules.m_tNextMidBossSpawnTime">
             <summary><c>float32</c>. Networked: a write is sent to clients.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadelGameRules.m_tSapphireRejuvExpireTime">
+            <summary><c>GameTime_t</c>. Networked: a write is sent to clients.</summary>
         </member>
         <member name="P:DeadworksManaged.Game.Schema.CCitadelGameRules.m_tStreetBrawl">
             <summary><c>CStreetBrawlController</c>. Networked: a write is sent to clients.</summary>
@@ -57014,6 +57257,21 @@
         <member name="P:DeadworksManaged.Game.Schema.CCitadelHideoutInterestPoint.m_flMaxDistance">
             <summary><c>float32</c>. Networked: a write is sent to clients.</summary>
         </member>
+        <member name="T:DeadworksManaged.Game.Schema.CCitadelHideoutOwnerRankedSeasonRewardProp">
+            <summary>Schema class <c>CCitadelHideoutOwnerRankedSeasonRewardProp</c>. <see href="https://deadworks.net/db/schema/server/CCitadelHideoutOwnerRankedSeasonRewardProp">Modding database</see>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadelHideoutOwnerRankedSeasonRewardProp.m_OnPropDisabled">
+            <summary><c>CEntityIOOutput</c>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadelHideoutOwnerRankedSeasonRewardProp.m_OnPropEnabled">
+            <summary><c>CEntityIOOutput</c>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadelHideoutOwnerRankedSeasonRewardProp.m_eRankedType">
+            <summary><c>ECitadelRankedType</c>. Networked: a write is sent to clients.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadelHideoutOwnerRankedSeasonRewardProp.m_unRankInterval">
+            <summary><c>RankInterval_t</c>. Networked: a write is sent to clients.</summary>
+        </member>
         <member name="T:DeadworksManaged.Game.Schema.CCitadelHideoutPropBase">
             <summary>Schema class <c>CCitadelHideoutPropBase</c>. <see href="https://deadworks.net/db/schema/server/CCitadelHideoutPropBase">Modding database</see>.</summary>
         </member>
@@ -57164,6 +57422,9 @@
         <member name="P:DeadworksManaged.Game.Schema.CCitadelItemPickupRejuv.m_bPickedUp">
             <summary><c>bool</c>. Networked: a write is sent to clients.</summary>
         </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadelItemPickupRejuv.m_nDropNumber">
+            <summary><c>int32</c>. Networked: a write is sent to clients.</summary>
+        </member>
         <member name="P:DeadworksManaged.Game.Schema.CCitadelItemPickupRejuv.VData">
             <summary>The data entry this was created from, as <see cref="T:DeadworksManaged.Game.Schema.CCitadelItemPickupRejuvVData"/>, or null if it has none.</summary>
         </member>
@@ -57214,36 +57475,6 @@
         </member>
         <member name="P:DeadworksManaged.Game.Schema.CCitadelItemPickupVData.m_nSpawnMusicState">
             <summary><c>CitadelMusicMsgType</c>.</summary>
-        </member>
-        <member name="T:DeadworksManaged.Game.Schema.CCitadelItemPunchableNeutralGold">
-            <summary>Schema class <c>CCitadelItemPunchableNeutralGold</c>. <see href="https://deadworks.net/db/schema/server/CCitadelItemPunchableNeutralGold">Modding database</see>.</summary>
-        </member>
-        <member name="P:DeadworksManaged.Game.Schema.CCitadelItemPunchableNeutralGold.m_hVictimPlayer">
-            <summary><c>CHandle&lt;CBaseEntity&gt;</c>.</summary>
-        </member>
-        <member name="P:DeadworksManaged.Game.Schema.CCitadelItemPunchableNeutralGold.VData">
-            <summary>The data entry this was created from, as <see cref="T:DeadworksManaged.Game.Schema.CCitadelItemPunchableNeutralGoldVData"/>, or null if it has none.</summary>
-        </member>
-        <member name="T:DeadworksManaged.Game.Schema.CCitadelItemPunchableNeutralGoldVData">
-            <summary>Schema class <c>CCitadelItemPunchableNeutralGoldVData</c>. <see href="https://deadworks.net/db/schema/server/CCitadelItemPunchableNeutralGoldVData">Modding database</see>.</summary>
-        </member>
-        <member name="P:DeadworksManaged.Game.Schema.CCitadelItemPunchableNeutralGoldVData.m_PunchPickupModifier">
-            <summary><c>CEmbeddedSubclass&lt;CCitadelModifier&gt;</c>.</summary>
-        </member>
-        <member name="P:DeadworksManaged.Game.Schema.CCitadelItemPunchableNeutralGoldVData.m_flBobFrequency">
-            <summary><c>float32</c>.</summary>
-        </member>
-        <member name="P:DeadworksManaged.Game.Schema.CCitadelItemPunchableNeutralGoldVData.m_flBobHeight">
-            <summary><c>float32</c>.</summary>
-        </member>
-        <member name="P:DeadworksManaged.Game.Schema.CCitadelItemPunchableNeutralGoldVData.m_flGroundOffset">
-            <summary><c>float32</c>.</summary>
-        </member>
-        <member name="P:DeadworksManaged.Game.Schema.CCitadelItemPunchableNeutralGoldVData.m_flSpinRate">
-            <summary><c>float32</c>.</summary>
-        </member>
-        <member name="P:DeadworksManaged.Game.Schema.CCitadelItemPunchableNeutralGoldVData.m_flSpinSpeed">
-            <summary><c>float32</c>.</summary>
         </member>
         <member name="T:DeadworksManaged.Game.Schema.CCitadelLocalPlayerRankedBadgeProp">
             <summary>Schema class <c>CCitadelLocalPlayerRankedBadgeProp</c>. <see href="https://deadworks.net/db/schema/server/CCitadelLocalPlayerRankedBadgeProp">Modding database</see>.</summary>
@@ -57460,6 +57691,9 @@
         </member>
         <member name="P:DeadworksManaged.Game.Schema.CCitadelModifierInvisBush.m_FadeStartTime">
             <summary><c>GameTime_t</c>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadelModifierInvisBush.m_bFullyInvis">
+            <summary><c>bool</c>.</summary>
         </member>
         <member name="P:DeadworksManaged.Game.Schema.CCitadelModifierInvisBush.m_bRevealing">
             <summary><c>bool</c>.</summary>
@@ -58859,6 +59093,28 @@
         <member name="P:DeadworksManaged.Game.Schema.CCitadelRankedBadgeProp.m_unPackedRank">
             <summary><c>PackedRank_t</c>. Networked: a write is sent to clients.</summary>
         </member>
+        <member name="T:DeadworksManaged.Game.Schema.CCitadelRankedSeasonRewardProp">
+            <summary>Schema class <c>CCitadelRankedSeasonRewardProp</c>. <see href="https://deadworks.net/db/schema/server/CCitadelRankedSeasonRewardProp">Modding database</see>.</summary>
+            <remarks>The game also derives this class from <c>IHideoutInteractable</c>, whose fields are not on this view.</remarks>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadelRankedSeasonRewardProp.m_OnPropDisabled">
+            <summary><c>CEntityIOOutput</c>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadelRankedSeasonRewardProp.m_OnPropEnabled">
+            <summary><c>CEntityIOOutput</c>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadelRankedSeasonRewardProp.m_eRankedType">
+            <summary><c>ECitadelRankedType</c>. Networked: a write is sent to clients.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadelRankedSeasonRewardProp.m_unAccountID">
+            <summary><c>uint32</c>. Networked: a write is sent to clients.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadelRankedSeasonRewardProp.m_unPackedRank">
+            <summary><c>PackedRank_t</c>. Networked: a write is sent to clients.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadelRankedSeasonRewardProp.m_unRankInterval">
+            <summary><c>RankInterval_t</c>. Networked: a write is sent to clients.</summary>
+        </member>
         <member name="T:DeadworksManaged.Game.Schema.CCitadelRecentDamage">
             <summary>Schema class <c>CCitadelRecentDamage</c>. <see href="https://deadworks.net/db/schema/server/CCitadelRecentDamage">Modding database</see>.</summary>
         </member>
@@ -59345,6 +59601,9 @@
         <member name="P:DeadworksManaged.Game.Schema.CCitadelWeaponInfo.m_bUseBulletGravityScaleCurve">
             <summary><c>bool</c>. If true, bullet will use this curve to determine its gravity instead of m_flBulletGravityScale.</summary>
         </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadelWeaponInfo.m_bUseBulletSpeedScaleCurve">
+            <summary><c>bool</c>.</summary>
+        </member>
         <member name="P:DeadworksManaged.Game.Schema.CCitadelWeaponInfo.m_bUseDesatForFriendlyNonHeroTracer">
             <summary><c>bool</c>.</summary>
         </member>
@@ -59404,6 +59663,9 @@
         </member>
         <member name="P:DeadworksManaged.Game.Schema.CCitadelWeaponInfo.m_flBulletSpeedRandomFactor">
             <summary><c>float32</c>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadelWeaponInfo.m_flBulletSpeedScaleOverDistance">
+            <summary><c>CPiecewiseCurve</c>. No typed mapping yet: read it through its address.</summary>
         </member>
         <member name="P:DeadworksManaged.Game.Schema.CCitadelWeaponInfo.m_flBulletWhizDistance">
             <summary><c>float32</c>.</summary>
@@ -62879,6 +63141,9 @@
         <member name="T:DeadworksManaged.Game.Schema.CCitadel_Ability_Climb_Rope">
             <summary>Schema class <c>CCitadel_Ability_Climb_Rope</c>. <see href="https://deadworks.net/db/schema/server/CCitadel_Ability_Climb_Rope">Modding database</see>.</summary>
         </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Climb_Rope.m_bLatchedNearTop">
+            <summary><c>bool</c>. Networked: a write is sent to clients.</summary>
+        </member>
         <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Climb_Rope.m_bMouseWheelBind">
             <summary><c>bool</c>.</summary>
         </member>
@@ -62982,6 +63247,9 @@
             <summary><c>float32</c>.</summary>
         </member>
         <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Climb_RopeVData.m_flMinTimeToRoofCheck">
+            <summary><c>float32</c>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Climb_RopeVData.m_flMinTimeToRoofCheckLatchDist">
             <summary><c>float32</c>.</summary>
         </member>
         <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Climb_RopeVData.m_flSideMoveReduction">
@@ -63326,6 +63594,12 @@
         <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_DeadpackRocketeerVData.m_flInSlideThrustMultiplier">
             <summary><c>float32</c>.</summary>
         </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_DeadpackRocketeerVData.m_flIntentSpaceLateralSpringStrengthScale">
+            <summary><c>float32</c>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_DeadpackRocketeerVData.m_flIntentSpaceOpposingSpringStrength">
+            <summary><c>float32</c>.</summary>
+        </member>
         <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_DeadpackRocketeerVData.m_flIntentSpaceStringStrengthFwd">
             <summary><c>float32</c>.</summary>
         </member>
@@ -63613,6 +63887,9 @@
         </member>
         <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Deadpack_UltimateVData.m_GroundImpactParticle">
             <summary><c>CResourceNameTyped&lt;CWeakHandle&lt;InfoForResourceTypeIParticleSystemDefinition&gt;&gt;</c>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Deadpack_UltimateVData.m_LowHealthGlowModifier">
+            <summary><c>CEmbeddedSubclass&lt;CCitadelModifier&gt;</c>.</summary>
         </member>
         <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Deadpack_UltimateVData.m_TargetModifier">
             <summary><c>CEmbeddedSubclass&lt;CCitadelModifier&gt;</c>.</summary>
@@ -64718,7 +64995,7 @@
         <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Fencer_Riposte.m_flSuccessfulRiposteTime">
             <summary><c>GameTime_t</c>. Networked: a write is sent to clients.</summary>
         </member>
-        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Fencer_Riposte.m_hTarget">
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Fencer_Riposte.m_hDashTarget">
             <summary><c>CHandle&lt;CBaseEntity&gt;</c>. Networked: a write is sent to clients.</summary>
         </member>
         <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Fencer_Riposte.m_nCurrentRiposteState">
@@ -64733,8 +65010,8 @@
         <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Fencer_Riposte.m_vRiposteStartPosition">
             <summary><c>VectorWS</c>. Networked: a write is sent to clients.</summary>
         </member>
-        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Fencer_Riposte.m_vecHitEnemies">
-            <summary><c>CUtlVector&lt;CHandle&lt;CBaseEntity&gt;&gt;</c>.</summary>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Fencer_Riposte.m_vecDeflectedTargets">
+            <summary><c>CNetworkUtlVectorBase&lt;CHandle&lt;CBaseEntity&gt;&gt;</c>. Networked: a write is sent to clients.</summary>
         </member>
         <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Fencer_Riposte.m_vecLastPosition">
             <summary><c>VectorWS</c>.</summary>
@@ -64745,13 +65022,16 @@
         <member name="T:DeadworksManaged.Game.Schema.CCitadel_Ability_Fencer_RiposteVData">
             <summary>Schema class <c>CCitadel_Ability_Fencer_RiposteVData</c>. <see href="https://deadworks.net/db/schema/server/CCitadel_Ability_Fencer_RiposteVData">Modding database</see>.</summary>
         </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Fencer_RiposteVData.m_BulletReflectAttackerHitFx">
+            <summary><c>CResourceNameTyped&lt;CWeakHandle&lt;InfoForResourceTypeIParticleSystemDefinition&gt;&gt;</c>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Fencer_RiposteVData.m_BulletReflectImpactParticle">
+            <summary><c>CResourceNameTyped&lt;CWeakHandle&lt;InfoForResourceTypeIParticleSystemDefinition&gt;&gt;</c>.</summary>
+        </member>
         <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Fencer_RiposteVData.m_DashLineEffect">
             <summary><c>CResourceNameTyped&lt;CWeakHandle&lt;InfoForResourceTypeIParticleSystemDefinition&gt;&gt;</c>.</summary>
         </member>
-        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Fencer_RiposteVData.m_DebuffModifier">
-            <summary><c>CEmbeddedSubclass&lt;CCitadelModifier&gt;</c>.</summary>
-        </member>
-        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Fencer_RiposteVData.m_ImmobilizeModifier">
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Fencer_RiposteVData.m_PommelDebuffModifier">
             <summary><c>CEmbeddedSubclass&lt;CCitadelModifier&gt;</c>.</summary>
         </member>
         <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Fencer_RiposteVData.m_RiposteDashParticle">
@@ -64778,7 +65058,16 @@
         <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Fencer_RiposteVData.m_flParryMoveSpeed">
             <summary><c>float32</c>.</summary>
         </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Fencer_RiposteVData.m_flPommelKnockBackSpeed">
+            <summary><c>float32</c>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Fencer_RiposteVData.m_flPommelKnockUpSpeed">
+            <summary><c>float32</c>.</summary>
+        </member>
         <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Fencer_RiposteVData.m_strAvoidDamage">
+            <summary><c>CSoundEventName</c>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Fencer_RiposteVData.m_strBulletReflectSound">
             <summary><c>CSoundEventName</c>.</summary>
         </member>
         <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Fencer_RiposteVData.m_strDashStart">
@@ -64813,6 +65102,9 @@
         </member>
         <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Fencer_ThrowBlade.m_qCastAngles">
             <summary><c>QAngle</c>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Fencer_ThrowBlade.m_tFirstCastTime">
+            <summary><c>GameTime_t</c>.</summary>
         </member>
         <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Fencer_ThrowBlade.m_tRecastEndTime">
             <summary><c>GameTime_t</c>. Networked: a write is sent to clients.</summary>
@@ -64957,6 +65249,9 @@
         </member>
         <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_FissureWallVData.m_WallTravelSoundLoop">
             <summary><c>CSoundEventName</c>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_FissureWallVData.m_flWallBackTraceDistance">
+            <summary><c>float32</c>.</summary>
         </member>
         <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_FissureWallVData.m_flWallPreviewDropdownRate">
             <summary><c>float32</c>.</summary>
@@ -65954,6 +66249,12 @@
         <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Jump.m_bCanDashJump">
             <summary><c>bool</c>. Networked: a write is sent to clients.</summary>
         </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Jump.m_bFailedAirJump">
+            <summary><c>bool</c>. Networked: a write is sent to clients.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Jump.m_bGroundJumpAirDragPenalty">
+            <summary><c>bool</c>. Networked: a write is sent to clients.</summary>
+        </member>
         <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Jump.m_bInSlideJump">
             <summary><c>bool</c>. Networked: a write is sent to clients.</summary>
         </member>
@@ -65980,6 +66281,9 @@
         </member>
         <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Jump.m_flDoubleJumpFailTime">
             <summary><c>GameTime_t</c>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Jump.m_flFailedAirJumpPenaltyEndTime">
+            <summary><c>GameTime_t</c>. Networked: a write is sent to clients.</summary>
         </member>
         <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Jump.m_flJumpTime">
             <summary><c>GameTime_t</c>.</summary>
@@ -66019,6 +66323,9 @@
         </member>
         <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Jump.m_nExecutedAirJumpCount">
             <summary><c>int32</c>. Networked: a write is sent to clients. Wrapped by <c>CCitadel_Ability_Jump.ExecutedAirJumpCount</c> in DeadworksManaged.Api.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Jump.m_nFailedAirJumpPenaltyStacks">
+            <summary><c>int8</c>. Networked: a write is sent to clients.</summary>
         </member>
         <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Jump.m_vCurrentWallNormal">
             <summary><c>Vector</c>.</summary>
@@ -66586,6 +66893,9 @@
         </member>
         <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_NanoDash_VData.m_cameraSequenceSlash">
             <summary><c>CitadelCameraOperationsSequence_t</c>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_NanoDash_VData.m_flEnemyStopCheckRadius">
+            <summary><c>float32</c>.</summary>
         </member>
         <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_NanoDash_VData.m_flGroundBreakOffAngle">
             <summary><c>float32</c>.</summary>
@@ -67529,6 +67839,9 @@
         <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Nurse_Fear_VData.m_bFireFakeBullets">
             <summary><c>bool</c>.</summary>
         </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Nurse_Fear_VData.m_flCastRangeVisualFixup">
+            <summary><c>float32</c>.</summary>
+        </member>
         <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Nurse_Fear_VData.m_flFakeBulletSpread">
             <summary><c>float32</c>.</summary>
         </member>
@@ -67956,6 +68269,9 @@
             <summary><c>bool</c>.</summary>
         </member>
         <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Priest_Flashbang_VData.m_flBounceVerticalReductionRatio">
+            <summary><c>float32</c>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Priest_Flashbang_VData.m_flClimbHeight">
             <summary><c>float32</c>.</summary>
         </member>
         <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_Priest_Flashbang_VData.m_flMaxSurfaceDotToBounce">
@@ -68986,9 +69302,6 @@
         </member>
         <member name="T:DeadworksManaged.Game.Schema.CCitadel_Ability_RiposteTargetSelect">
             <summary>Schema class <c>CCitadel_Ability_RiposteTargetSelect</c>. <see href="https://deadworks.net/db/schema/server/CCitadel_Ability_RiposteTargetSelect">Modding database</see>.</summary>
-        </member>
-        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Ability_RiposteTargetSelect.pRiposteAbility">
-            <summary><c>CCitadel_Ability_Fencer_Riposte*</c>.</summary>
         </member>
         <member name="T:DeadworksManaged.Game.Schema.CCitadel_Ability_RocketBarrage">
             <summary>Schema class <c>CCitadel_Ability_RocketBarrage</c>. <see href="https://deadworks.net/db/schema/server/CCitadel_Ability_RocketBarrage">Modding database</see>.</summary>
@@ -72647,6 +72960,9 @@
         <member name="P:DeadworksManaged.Game.Schema.CCitadel_Artist_StrokeBlockerVData.m_nMeleeHits">
             <summary><c>int32</c>.</summary>
         </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Artist_StrokeBlockerVData.m_nTrooperMeleeHits">
+            <summary><c>int32</c>.</summary>
+        </member>
         <member name="P:DeadworksManaged.Game.Schema.CCitadel_Artist_StrokeBlockerVData.m_strDestroySound">
             <summary><c>CSoundEventName</c>.</summary>
         </member>
@@ -73040,6 +73356,51 @@
         </member>
         <member name="P:DeadworksManaged.Game.Schema.CCitadel_BreakableProp_HideoutVData.m_strLocInteractableString">
             <summary><c>CUtlString</c>. Interact prompt shown in the HUD while this is a melee target. Empty for no prompt.</summary>
+        </member>
+        <member name="T:DeadworksManaged.Game.Schema.CCitadel_BreakableProp_ParadeFloatBox">
+            <summary>Schema class <c>CCitadel_BreakableProp_ParadeFloatBox</c>. <see href="https://deadworks.net/db/schema/server/CCitadel_BreakableProp_ParadeFloatBox">Modding database</see>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_BreakableProp_ParadeFloatBox.VData">
+            <summary>The data entry this was created from, as <see cref="T:DeadworksManaged.Game.Schema.CCitadel_BreakableProp_ParadeFloatBoxVData"/>, or null if it has none.</summary>
+        </member>
+        <member name="T:DeadworksManaged.Game.Schema.CCitadel_BreakableProp_ParadeFloatBoxVData">
+            <summary>Schema class <c>CCitadel_BreakableProp_ParadeFloatBoxVData</c>. <see href="https://deadworks.net/db/schema/server/CCitadel_BreakableProp_ParadeFloatBoxVData">Modding database</see>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_BreakableProp_ParadeFloatBoxVData.m_RopeParticle">
+            <summary><c>CResourceNameTyped&lt;CWeakHandle&lt;InfoForResourceTypeIParticleSystemDefinition&gt;&gt;</c>. Cable drawn from each of the float's rope attachments (rope0, rope1, rope2) down to the box. Control points 0 and 1 are the two ends, control point 2's x is the cable radius. Empty for no ropes.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_BreakableProp_ParadeFloatBoxVData.m_flDropThreeChance">
+            <summary><c>float32</c>. Chance, 0 - 100%, that a broken box drops 3 items instead of 1.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_BreakableProp_ParadeFloatBoxVData.m_flDropTwoChance">
+            <summary><c>float32</c>. Chance, 0 - 100%, that a broken box drops 2 items instead of 1. Rolled together with Drop 3 Chance as one roll; whatever is left of 100 is the chance of the usual single item. What each extra item is comes from the Extra Drop chances below, not from Rewards.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_BreakableProp_ParadeFloatBoxVData.m_flDroppedItemMaxSpeed">
+            <summary><c>float32</c>. Max horizontal speed, in units per second, a dropped item is tossed off the box with.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_BreakableProp_ParadeFloatBoxVData.m_flDroppedItemMaxUpSpeed">
+            <summary><c>float32</c>. Max upward speed, in units per second, a dropped item is tossed off the box with. Anything below the min is treated as the min.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_BreakableProp_ParadeFloatBoxVData.m_flDroppedItemMinSpeed">
+            <summary><c>float32</c>. Min horizontal speed, in units per second, a dropped item is tossed off the box with.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_BreakableProp_ParadeFloatBoxVData.m_flDroppedItemMinUpSpeed">
+            <summary><c>float32</c>. Min upward speed, in units per second, a dropped item is tossed off the box with.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_BreakableProp_ParadeFloatBoxVData.m_flExtraDropPowerupChance">
+            <summary><c>float32</c>. Chance, 0 - 100%, that an extra item is a powerup, picked by the powerup spawner the way powerup breakables pick theirs. If it has none to give, the item is a small gold pickup instead.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_BreakableProp_ParadeFloatBoxVData.m_flExtraDropTurkeyChance">
+            <summary><c>float32</c>. Chance, 0 - 100%, that an extra item is a turkey. Rolled together with Extra Drop Powerup Chance as one roll per extra item; whatever is left of 100 is the chance of a small gold pickup.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_BreakableProp_ParadeFloatBoxVData.m_flRopeRadius">
+            <summary><c>float32</c>. Radius of each cable, passed to the rope particle as control point 2's x.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_BreakableProp_ParadeFloatBoxVData.m_flSwayAngle">
+            <summary><c>float32</c>. Most the box tips, in degrees, as it sways under its float. Pitch and roll each swing this far. 0 turns the sway off.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_BreakableProp_ParadeFloatBoxVData.m_flSwayPeriod">
+            <summary><c>float32</c>. Roughly how many seconds one swing back and forth takes. Each box varies this a little and starts at a random point in its swing, so no two sway together.</summary>
         </member>
         <member name="T:DeadworksManaged.Game.Schema.CCitadel_BreakableProp_PunchableTroll">
             <summary>Schema class <c>CCitadel_BreakableProp_PunchableTroll</c>. <see href="https://deadworks.net/db/schema/server/CCitadel_BreakableProp_PunchableTroll">Modding database</see>.</summary>
@@ -78021,6 +78382,33 @@
         <member name="T:DeadworksManaged.Game.Schema.CCitadel_Modifier_EatHalloweenCandy_Intrinsic">
             <summary>Schema class <c>CCitadel_Modifier_EatHalloweenCandy_Intrinsic</c>. <see href="https://deadworks.net/db/schema/server/CCitadel_Modifier_EatHalloweenCandy_Intrinsic">Modding database</see>.</summary>
         </member>
+        <member name="T:DeadworksManaged.Game.Schema.CCitadel_Modifier_EatTurkeyBuff">
+            <summary>Schema class <c>CCitadel_Modifier_EatTurkeyBuff</c>. <see href="https://deadworks.net/db/schema/server/CCitadel_Modifier_EatTurkeyBuff">Modding database</see>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Modifier_EatTurkeyBuff.m_flRegenPerSecond">
+            <summary><c>float32</c>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Modifier_EatTurkeyBuff.VData">
+            <summary>The data entry this was created from, as <see cref="T:DeadworksManaged.Game.Schema.CCitadel_Modifier_EatTurkeyBuffVData"/>, or null if it has none.</summary>
+        </member>
+        <member name="T:DeadworksManaged.Game.Schema.CCitadel_Modifier_EatTurkeyBuffVData">
+            <summary>Schema class <c>CCitadel_Modifier_EatTurkeyBuffVData</c>. <see href="https://deadworks.net/db/schema/server/CCitadel_Modifier_EatTurkeyBuffVData">Modding database</see>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Modifier_EatTurkeyBuffVData.m_OverstuffedModifier">
+            <summary><c>CEmbeddedSubclass&lt;CCitadelModifier&gt;</c>. Penalty applied every time another turkey is collected while this buff is still up.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Modifier_EatTurkeyBuffVData.m_flOverstuffedDuration">
+            <summary><c>float32</c>. Seconds the Overstuffed modifier lasts.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Modifier_EatTurkeyBuffVData.m_flStaminaOnPickup">
+            <summary><c>float32</c>. Stamina restored each time a turkey is collected.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Modifier_EatTurkeyBuffVData.m_flTotalHealthRegen">
+            <summary><c>float32</c>. Health regenerated in total over the buff's duration.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Modifier_EatTurkeyBuffVData.m_flTotalHealthRegenPerMinute">
+            <summary><c>float32</c>. Added to Total Health Regen for every minute of match time when the turkey is collected.</summary>
+        </member>
         <member name="T:DeadworksManaged.Game.Schema.CCitadel_Modifier_Econ">
             <summary>Schema class <c>CCitadel_Modifier_Econ</c>. <see href="https://deadworks.net/db/schema/server/CCitadel_Modifier_Econ">Modding database</see>.</summary>
         </member>
@@ -79887,21 +80275,6 @@
         <member name="P:DeadworksManaged.Game.Schema.CCitadel_Modifier_ItemPickupTimer.m_bSilenceApplied">
             <summary><c>bool</c>.</summary>
         </member>
-        <member name="T:DeadworksManaged.Game.Schema.CCitadel_Modifier_ItemPunchable_Gold">
-            <summary>Schema class <c>CCitadel_Modifier_ItemPunchable_Gold</c>. <see href="https://deadworks.net/db/schema/server/CCitadel_Modifier_ItemPunchable_Gold">Modding database</see>.</summary>
-        </member>
-        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Modifier_ItemPunchable_Gold.VData">
-            <summary>The data entry this was created from, as <see cref="T:DeadworksManaged.Game.Schema.CCitadel_Modifier_ItemPunchable_GoldVData"/>, or null if it has none.</summary>
-        </member>
-        <member name="T:DeadworksManaged.Game.Schema.CCitadel_Modifier_ItemPunchable_GoldVData">
-            <summary>Schema class <c>CCitadel_Modifier_ItemPunchable_GoldVData</c>. <see href="https://deadworks.net/db/schema/server/CCitadel_Modifier_ItemPunchable_GoldVData">Modding database</see>.</summary>
-        </member>
-        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Modifier_ItemPunchable_GoldVData.m_flPhysicsRadius">
-            <summary><c>float32</c>.</summary>
-        </member>
-        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Modifier_ItemPunchable_GoldVData.m_sHitSound">
-            <summary><c>CSoundEventName</c>.</summary>
-        </member>
         <member name="T:DeadworksManaged.Game.Schema.CCitadel_Modifier_ItemPunchable_Rejuv">
             <summary>Schema class <c>CCitadel_Modifier_ItemPunchable_Rejuv</c>. <see href="https://deadworks.net/db/schema/server/CCitadel_Modifier_ItemPunchable_Rejuv">Modding database</see>.</summary>
         </member>
@@ -80321,6 +80694,9 @@
         </member>
         <member name="P:DeadworksManaged.Game.Schema.CCitadel_Modifier_Low_Health_GlowVData.m_GlowParticle">
             <summary><c>CResourceNameTyped&lt;CWeakHandle&lt;InfoForResourceTypeIParticleSystemDefinition&gt;&gt;</c>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Modifier_Low_Health_GlowVData.m_bShowAsLowHealth">
+            <summary><c>bool</c>.</summary>
         </member>
         <member name="T:DeadworksManaged.Game.Schema.CCitadel_Modifier_LuggageDrag">
             <summary>Schema class <c>CCitadel_Modifier_LuggageDrag</c>. <see href="https://deadworks.net/db/schema/server/CCitadel_Modifier_LuggageDrag">Modding database</see>.</summary>
@@ -82385,9 +82761,6 @@
         </member>
         <member name="T:DeadworksManaged.Game.Schema.CCitadel_Modifier_Punkgoat_BlastedShred">
             <summary>Schema class <c>CCitadel_Modifier_Punkgoat_BlastedShred</c>. <see href="https://deadworks.net/db/schema/server/CCitadel_Modifier_Punkgoat_BlastedShred">Modding database</see>.</summary>
-        </member>
-        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Modifier_Punkgoat_BlastedShred.m_flBulletDamageAccum">
-            <summary><c>float32</c>.</summary>
         </member>
         <member name="T:DeadworksManaged.Game.Schema.CCitadel_Modifier_Push">
             <summary>Schema class <c>CCitadel_Modifier_Push</c>. <see href="https://deadworks.net/db/schema/server/CCitadel_Modifier_Push">Modding database</see>.</summary>
@@ -86508,6 +86881,48 @@
         <member name="T:DeadworksManaged.Game.Schema.CCitadel_Pickup_NecroDeath">
             <summary>Schema class <c>CCitadel_Pickup_NecroDeath</c>. <see href="https://deadworks.net/db/schema/server/CCitadel_Pickup_NecroDeath">Modding database</see>.</summary>
         </member>
+        <member name="T:DeadworksManaged.Game.Schema.CCitadel_Pickup_SoulBag">
+            <summary>Schema class <c>CCitadel_Pickup_SoulBag</c>. <see href="https://deadworks.net/db/schema/server/CCitadel_Pickup_SoulBag">Modding database</see>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Pickup_SoulBag.m_hVictimPlayer">
+            <summary><c>CHandle&lt;CCitadelPlayerPawn&gt;</c>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Pickup_SoulBag.m_iGoldReward">
+            <summary><c>int32</c>. Networked: a write is sent to clients.</summary>
+        </member>
+        <member name="T:DeadworksManaged.Game.Schema.CCitadel_Pickup_SoulBag_VData">
+            <summary>Schema class <c>CCitadel_Pickup_SoulBag_VData</c>. <see href="https://deadworks.net/db/schema/server/CCitadel_Pickup_SoulBag_VData">Modding database</see>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Pickup_SoulBag_VData.m_flHoverHeight">
+            <summary><c>float32</c>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Pickup_SoulBag_VData.m_flHoverRate">
+            <summary><c>float32</c>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Pickup_SoulBag_VData.m_flHoverTurnRate">
+            <summary><c>float32</c>.</summary>
+        </member>
+        <member name="T:DeadworksManaged.Game.Schema.CCitadel_Pickup_Turkey">
+            <summary>Schema class <c>CCitadel_Pickup_Turkey</c>. <see href="https://deadworks.net/db/schema/server/CCitadel_Pickup_Turkey">Modding database</see>.</summary>
+        </member>
+        <member name="T:DeadworksManaged.Game.Schema.CCitadel_Pickup_Turkey_VData">
+            <summary>Schema class <c>CCitadel_Pickup_Turkey_VData</c>. <see href="https://deadworks.net/db/schema/server/CCitadel_Pickup_Turkey_VData">Modding database</see>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Pickup_Turkey_VData.m_TurkeyBuffModifier">
+            <summary><c>CEmbeddedSubclass&lt;CCitadelModifier&gt;</c>. Modifier given to whoever collects the turkey.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Pickup_Turkey_VData.m_flBuffDuration">
+            <summary><c>float32</c>. Seconds the turkey buff lasts. Collecting another turkey restarts it.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Pickup_Turkey_VData.m_flHoverHeight">
+            <summary><c>float32</c>. How far above and below Hover Offset the turkey bobs.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Pickup_Turkey_VData.m_flHoverRate">
+            <summary><c>float32</c>. Seconds one full bob up and down takes. Also how long the turkey takes to rise to its hover after landing.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Pickup_Turkey_VData.m_flHoverTurnRate">
+            <summary><c>float32</c>. Seconds one full turn takes once the turkey is hovering.</summary>
+        </member>
         <member name="T:DeadworksManaged.Game.Schema.CCitadel_Pickup_VData">
             <summary>Schema class <c>CCitadel_Pickup_VData</c>. <see href="https://deadworks.net/db/schema/server/CCitadel_Pickup_VData">Modding database</see>.</summary>
         </member>
@@ -86620,6 +87035,9 @@
             <summary><c>float32</c>. Radius when solid and falling to the ground.</summary>
         </member>
         <member name="P:DeadworksManaged.Game.Schema.CCitadel_Pickup_VData.m_flVacuumCloseEnoughToPickup">
+            <summary><c>float32</c>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CCitadel_Pickup_VData.m_flYawSpin">
             <summary><c>float32</c>.</summary>
         </member>
         <member name="P:DeadworksManaged.Game.Schema.CCitadel_Pickup_VData.m_friendlyInteractiveParticle">
@@ -93703,6 +94121,15 @@
         </member>
         <member name="P:DeadworksManaged.Game.Schema.CitadelAbilityVData.m_bTargetingPreviewDesaturatesScreen">
             <summary><c>bool</c>. When false, the targeting preview draws its shape but leaves the rest of the screen alone.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CitadelAbilityVData.m_bTooltipShowAsMovementAbility">
+            <summary><c>bool</c>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CitadelAbilityVData.m_bTooltipShowEnemyFlyingAbilities">
+            <summary><c>bool</c>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CitadelAbilityVData.m_bTooltipShowEnemyMovementAbilities">
+            <summary><c>bool</c>.</summary>
         </member>
         <member name="P:DeadworksManaged.Game.Schema.CitadelAbilityVData.m_bUseCameraOffsetsForCone">
             <summary><c>bool</c>. When true, the cone is cast from the center of the screen, rather than from the center of the character.</summary>
@@ -100910,6 +101337,9 @@
         <member name="P:DeadworksManaged.Game.Schema.CNPC_NeutralSinnerSacrificeVData.m_flRetaliateDamage">
             <summary><c>float32</c>. How much damage to deal on retaliate the attacker when this is hit.</summary>
         </member>
+        <member name="P:DeadworksManaged.Game.Schema.CNPC_NeutralSinnerSacrificeVData.m_flRetaliateDamageMaxHealthPercent">
+            <summary><c>float32</c>. Extra retaliate damage, as a percent of the attacker's max health.</summary>
+        </member>
         <member name="P:DeadworksManaged.Game.Schema.CNPC_NeutralSinnerSacrificeVData.m_flVaultLightFastFlashTime">
             <summary><c>float32</c>.</summary>
         </member>
@@ -104989,6 +105419,69 @@
         <member name="M:DeadworksManaged.Game.Schema.CPropDoorRotatingBreakable.InputSetUnbreakable">
             <summary>Fires the <c>SetUnbreakable</c> input.</summary>
         </member>
+        <member name="T:DeadworksManaged.Game.Schema.CPropParadeFloat">
+            <summary>Schema class <c>CPropParadeFloat</c>. <see href="https://deadworks.net/db/schema/server/CPropParadeFloat">Modding database</see>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CPropParadeFloat.m_iszBoxSubclass">
+            <summary><c>CUtlSymbolLarge</c>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CPropParadeFloat.VData">
+            <summary>The data entry this was created from, as <see cref="T:DeadworksManaged.Game.Schema.CPropParadeFloatVData"/>, or null if it has none.</summary>
+        </member>
+        <member name="M:DeadworksManaged.Game.Schema.CPropParadeFloat.InputSpawnBox">
+            <summary>Fires the <c>SpawnBox</c> input. Spawn a new box on the attachment, replacing the current one.</summary>
+        </member>
+        <member name="T:DeadworksManaged.Game.Schema.CPropParadeFloatVData">
+            <summary>Schema class <c>CPropParadeFloatVData</c>. <see href="https://deadworks.net/db/schema/server/CPropParadeFloatVData">Modding database</see>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CPropParadeFloatVData.m_angSpawnAngles">
+            <summary><c>QAngle</c>. World angles the float is set to when it spawns, replacing whatever it was placed or spawned with. These are its angles while travelling straight along +Y; following a zipline, its yaw turns away from them by however far the zipline turns away from +Y.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CPropParadeFloatVData.m_flBoxFallbackZ">
+            <summary><c>float32</c>. When the float model has no breakable_spawn_origin attachment, the box spawns this many units above the float's origin instead.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CPropParadeFloatVData.m_flDistanceToEndRise">
+            <summary><c>float32</c>. Within this many units (along Y) of either end of the move range, the float lifts off toward Max Rise Height, so it floats up and away at the far end and comes down out of the sky at the start. Over the half of this nearest the end it also fades out, reaching invisible right at the end. 0 turns both off.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CPropParadeFloatVData.m_flHeightAboveZipline">
+            <summary><c>float32</c>. While following a zipline, how many units above it (negative for below) the float sits when it has a box. Raise Height is added on top of this. A float not following a zipline sits at the height it spawned at.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CPropParadeFloatVData.m_flMaxRiseHeight">
+            <summary><c>float32</c>. Extra height the float has right at either end of the move range. It eases to nothing over Distance To End Rise, and adds on top of the base height and Raise Height.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CPropParadeFloatVData.m_flMaxShotOffset">
+            <summary><c>float32</c>. Furthest, in units, shots can push the float from where it should be.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CPropParadeFloatVData.m_flMaxShotTilt">
+            <summary><c>float32</c>. Degrees the float leans away from the shooter when pushed the full Max Shot Offset. The lean follows the push, so it eases in and drifts back with it. Negative leans toward the shooter instead. 0 turns the lean off.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CPropParadeFloatVData.m_flMoveSpeed">
+            <summary><c>float32</c>. Units per second the float drives forward along its facing. 0 holds it in place.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CPropParadeFloatVData.m_flRaiseHeight">
+            <summary><c>float32</c>. How far above its spawn height the float climbs while it has no box.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CPropParadeFloatVData.m_flRaiseSpeed">
+            <summary><c>float32</c>. Units per second the float climbs and settles between its spawn height and the raised height. 0 snaps.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CPropParadeFloatVData.m_flShotOffsetEaseInTime">
+            <summary><c>float32</c>. Seconds the float takes to ease out to its pushed position after being shot. It only starts drifting back once it gets there. Another shot in that time restarts it from wherever the float has got to. 0 jumps straight to the pushed position.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CPropParadeFloatVData.m_flShotOffsetHalfLife">
+            <summary><c>float32</c>. Once eased in, seconds for the push to shrink by half as the float drifts back to where it should be. 0 snaps it back on the next tick.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CPropParadeFloatVData.m_flShotOffsetPerDamage">
+            <summary><c>float32</c>. Units the float is pushed for every point of bullet damage a player's shot would have done, directly away from the shooter. Pushes from several shots add up, to at most Max Shot Offset. 0 turns the push off.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CPropParadeFloatVData.m_flTurnRate">
+            <summary><c>float32</c>. Degrees per second the float turns to face along the zipline as it bends. 0 snaps to the new direction.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CPropParadeFloatVData.m_nZiplineLane">
+            <summary><c>int32</c>. Lane number whose zipline the float's XY position follows, heading toward +Y. 4 is blue. Off the end of the zipline, or past the citadel_seasonal_thanksgiving_float_move_range convars, it teleports back to the start. 0, or a map with no zipline for the lane, drives it straight along +Y instead.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CPropParadeFloatVData.m_sBulletHitSound">
+            <summary><c>CSoundEventName</c>. Played at the impact point when a player's bullet hits the float. Only the shooter hears it. The float takes no damage.</summary>
+        </member>
         <member name="T:DeadworksManaged.Game.Schema.CPulseCell_ApplyAnimGraphParam">
             <summary>Schema class <c>CPulseCell_ApplyAnimGraphParam</c>. Sets a graph param and updates it every tick, as long as the cursor is active on this node <see href="https://deadworks.net/db/schema/server/CPulseCell_ApplyAnimGraphParam">Modding database</see>.</summary>
         </member>
@@ -107986,6 +108479,12 @@
         <member name="P:DeadworksManaged.Game.Schema.CTakeDamageInfo.m_bInTakeDamageFlow">
             <summary><c>bool</c>.</summary>
         </member>
+        <member name="P:DeadworksManaged.Game.Schema.CTakeDamageInfo.m_bOutgoingDamageScaleApplied">
+            <summary><c>bool</c>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CTakeDamageInfo.m_bPureDamageUsesDamageAmps">
+            <summary><c>bool</c>.</summary>
+        </member>
         <member name="P:DeadworksManaged.Game.Schema.CTakeDamageInfo.m_bShouldBleed">
             <summary><c>bool</c>.</summary>
         </member>
@@ -108020,6 +108519,9 @@
             <summary><c>float32</c>.</summary>
         </member>
         <member name="P:DeadworksManaged.Game.Schema.CTakeDamageInfo.m_flOriginalDamage">
+            <summary><c>float32</c>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.CTakeDamageInfo.m_flOwnerEventMitigationScale">
             <summary><c>float32</c>.</summary>
         </member>
         <member name="P:DeadworksManaged.Game.Schema.CTakeDamageInfo.m_flPreResistDamage">
@@ -111292,6 +111794,9 @@
         <member name="T:DeadworksManaged.Game.Schema.ItemDraftBucketing_t">
             <summary>Schema class <c>ItemDraftBucketing_t</c>. <see href="https://deadworks.net/db/schema/server/ItemDraftBucketing_t">Modding database</see>.</summary>
         </member>
+        <member name="P:DeadworksManaged.Game.Schema.ItemDraftBucketing_t.m_flGoodItemPickRateThreshold">
+            <summary><c>float32</c>. Items of this tier without an explicit bucket go in "Good" if their best popular item pick percentage across game phases is at least this.</summary>
+        </member>
         <member name="P:DeadworksManaged.Game.Schema.ItemDraftBucketing_t.m_mapBuckets">
             <summary><c>CUtlOrderedMap&lt;CUtlString, float32&gt;</c>.</summary>
         </member>
@@ -111505,6 +112010,9 @@
         <member name="P:DeadworksManaged.Game.Schema.KothParams_t.m_flKothWarningDropHeight">
             <summary><c>float32</c>.</summary>
         </member>
+        <member name="P:DeadworksManaged.Game.Schema.KothParams_t.m_flTrailingBonusFullDeficitPercent">
+            <summary><c>float32</c>.</summary>
+        </member>
         <member name="P:DeadworksManaged.Game.Schema.KothParams_t.m_strKothPreSpawnLoopSound">
             <summary><c>CSoundEventName</c>.</summary>
         </member>
@@ -111618,6 +112126,9 @@
         </member>
         <member name="T:DeadworksManaged.Game.Schema.LockonTarget_t">
             <summary>Schema class <c>LockonTarget_t</c>. <see href="https://deadworks.net/db/schema/server/LockonTarget_t">Modding database</see>.</summary>
+        </member>
+        <member name="P:DeadworksManaged.Game.Schema.LockonTarget_t.m_bHasLOS">
+            <summary><c>bool</c>. Networked: a write is sent to clients.</summary>
         </member>
         <member name="P:DeadworksManaged.Game.Schema.LockonTarget_t.m_eLockonState">
             <summary><c>ELockonState</c>. Networked: a write is sent to clients.</summary>
