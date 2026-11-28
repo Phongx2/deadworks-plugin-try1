@@ -412,29 +412,29 @@ public static int DeadNoteCasterSlot = -1;
 
 
 		
-                else if (effect.Id == "1v1")
+                        else if (effect.Id == "1v1")
         {
             GooseEggWatcherPlugin.Instance?.StartBanEgg();
             
-            // 🌟 修改点 1：收集所有敌方存活玩家，并过滤掉血量低于 200 的
+            // 1. 获取所有敌人，过滤出【存活】且【当前血量 >= 200】的玩家
             var validEnemies = Players.GetAll()
                 .Where(c => c != null && c.IsValid && c.Slot != controller.Slot)
                 .Select(c => c.GetHeroPawn())
                 .Where(p => p != null && p.IsValid 
                             && p.TeamNum != pawn.TeamNum 
-                            && p.LifeState == LifeState.Alive // 必须在世
-                            && p.GetMaxHealth() >= 200f)      // 血量上限/当前血量 >= 200
+                            && p.LifeState == LifeState.Alive 
+                            && p.Health >= 200f)
                 .ToList();
 
-            // 🌟 修改点 2：如果没有符合条件的敌人，提示并中断
+            // 2. 如果全场找不到一个符合条件的人，直接中断并提示
             if (validEnemies.Count == 0)
             {
-                Chat.PrintToChat(controller, "⚠️ 找不到符合条件的敌人（存活且血量≥200），无法发起决斗！");
+                Chat.PrintToChat(controller, "⚠️ 找不到符合条件的敌人（存活且血量 ≥ 200），决斗取消！");
                 GooseEggWatcherPlugin.Instance?.StopBanEgg();
                 return;
             }
 
-            // 🌟 修改点 3：从符合条件的敌人中随机抽取
+            // 3. 从符合条件的敌人中随机抽取一个
             var playerB = validEnemies[Random.Shared.Next(validEnemies.Count)];
             var controllerB = playerB?.Controller;
             string nameB = controllerB?.PlayerName ?? "未知敌人";
