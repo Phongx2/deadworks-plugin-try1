@@ -412,18 +412,30 @@ public static int DeadNoteCasterSlot = -1;
 
 
 		
-        else if (effect.Id == "1v1")
+                else if (effect.Id == "1v1")
         {
-
-    GooseEggWatcherPlugin.Instance?.StartBanEgg();
+            GooseEggWatcherPlugin.Instance?.StartBanEgg();
             
-            var enemies = Players.GetAll()
+            // 🌟 修改点 1：收集所有敌方存活玩家，并过滤掉血量低于 200 的
+            var validEnemies = Players.GetAll()
                 .Where(c => c != null && c.IsValid && c.Slot != controller.Slot)
                 .Select(c => c.GetHeroPawn())
-                .Where(p => p != null && p.IsValid && p.TeamNum != pawn.TeamNum)
+                .Where(p => p != null && p.IsValid 
+                            && p.TeamNum != pawn.TeamNum 
+                            && p.LifeState == LifeState.Alive // 必须在世
+                            && p.GetMaxHealth() >= 200f)      // 血量上限/当前血量 >= 200
                 .ToList();
 
-            var playerB = enemies.Count > 0 ? enemies[Random.Shared.Next(enemies.Count)] : null;
+            // 🌟 修改点 2：如果没有符合条件的敌人，提示并中断
+            if (validEnemies.Count == 0)
+            {
+                Chat.PrintToChat(controller, "⚠️ 找不到符合条件的敌人（存活且血量≥200），无法发起决斗！");
+                GooseEggWatcherPlugin.Instance?.StopBanEgg();
+                return;
+            }
+
+            // 🌟 修改点 3：从符合条件的敌人中随机抽取
+            var playerB = validEnemies[Random.Shared.Next(validEnemies.Count)];
             var controllerB = playerB?.Controller;
             string nameB = controllerB?.PlayerName ?? "未知敌人";
 
@@ -435,8 +447,6 @@ public static int DeadNoteCasterSlot = -1;
             };
             NetMessages.Send(msg, RecipientFilter.All);
 
-
-            
             var chatMsg = new CCitadelUserMsg_ChatMsg
             {
                 PlayerSlot = controller.Slot,
@@ -445,10 +455,7 @@ public static int DeadNoteCasterSlot = -1;
             };
             NetMessages.Send(chatMsg, RecipientFilter.All);
 
-
-             // ===== 启动 1v1 区域、边框、流血逻辑 =====
-
-			            // ===== 启动 1v1 区域、边框、流血逻辑 =====
+            // ===== 启动 1v1 区域、边框、流血逻辑 =====
             if (playerB != null)
             {
                 // 清理上一局可能遗留的状态
@@ -517,10 +524,6 @@ public static int DeadNoteCasterSlot = -1;
 
                 EffectRuntimePlugin.DamageZone.ResetOccupants();
             }
-
-
-
-			
 
             EffectRuntimePlugin.Instance?.Prepare1v1(pawn, playerB!);
 
