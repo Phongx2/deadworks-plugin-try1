@@ -72,9 +72,9 @@ private static void RecordResult(string id)
         new EffectInfo("antman", "蚁人去哪了", 20.0f, 2),      
         
 
-        new EffectInfo("unstop", "霸体", 30.0f, 3), // 你可以自己调整时长和等级
-        new EffectInfo("undie", "幸免遇难", 30.0f, 3), // 🌟 新加的 undie     
         new EffectInfo("deadnote", "死亡笔记", 1.0f, 3),
+        new EffectInfo("unstop", "霸体", 30.0f, 3), // 你可以自己调整时长和等级
+        new EffectInfo("undie", "幸免遇难", 30.0f, 3), // 🌟 新加的 undie 
 
         
 
@@ -174,8 +174,8 @@ private static void RecordResult(string id)
         int roll = Random.Shared.Next(100);
         int level;
 
-        if (roll < 50) level = 1;
-    else if (roll < 80) level = 2;
+        if (roll < 35) level = 1;
+    else if (roll < 75) level = 2;
      else level = 3;
    
 
